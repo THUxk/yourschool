@@ -1,5 +1,17 @@
 [
   {
+    "id": 4010,
+    "course": {
+      "id": 34791
+    },
+    "rating": 5,
+    "comment": "考核方式：前半截理论，后面pre\n              \n授课质量与给分：只要提交pre的PPT就给4.0，夯\n              \n点评人：LiAsSe\n              \n上课学期：",
+    "created_at": "2026/12/10 23:45",
+    "score": "4.0",
+    "_course_name": "电子工程的物理基础&mdash;材料与器件",
+    "_course_teacher": "罗毅"
+  },
+  {
     "id": 4009,
     "course": {
       "id": 36229
@@ -1186,17 +1198,5 @@
     "score": "B+",
     "_course_name": "宝玉石鉴赏",
     "_course_teacher": "温庆博"
-  },
-  {
-    "id": 3910,
-    "course": {
-      "id": 29243
-    },
-    "rating": 4,
-    "comment": "考核方式：\n              \n授课质量与给分：记住596即可 你会感谢我的\n              \n点评人：\n              \n上课学期：",
-    "created_at": "2026/09/14 10:31",
-    "score": null,
-    "_course_name": "思想道德与法治",
-    "_course_teacher": "王雯姝"
   }
 ]
