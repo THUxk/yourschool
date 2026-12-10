@@ -1,5 +1,17 @@
 [
   {
+    "id": 4006,
+    "course": {
+      "id": 2772
+    },
+    "rating": 5,
+    "comment": "考核方式：见上\n              \n授课质量与给分：前人之述备矣，艾神伟大无需多言。（可惜下学期不开课选不到他的高微2了）\n              \n点评人：w\n              \n上课学期：",
+    "created_at": "2026/12/10 13:14",
+    "score": null,
+    "_course_name": "高等微积分(1)",
+    "_course_teacher": "艾颖华"
+  },
+  {
     "id": 4005,
     "course": {
       "id": 36229
@@ -1186,17 +1198,5 @@
     "score": null,
     "_course_name": "大学物理B(1)",
     "_course_teacher": "张有宏"
-  },
-  {
-    "id": 3906,
-    "course": {
-      "id": 38296
-    },
-    "rating": 2,
-    "comment": "考核方式：平时作业＋大作业\n              \n授课质量与给分：pf课。内容极多，讲课速度极快，善用AI吧。第一周速通嵌入式开发，第二周速通Java，第三周小组合作做大作业，前两周基本上每天都有作业。建议去选其他老师讲Python的。\n              \n点评人：zh\n              \n上课学期：2026-2027-summer",
-    "created_at": "2026/09/14 10:12",
-    "score": null,
-    "_course_name": "软硬件编程综合",
-    "_course_teacher": "黄少伟"
   }
 ]
