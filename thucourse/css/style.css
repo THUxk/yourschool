@@ -86,6 +86,17 @@ a:hover { color: var(--primary-color); }
     background: #fff !important;
 }
 
+/* ========== Warning Banner ========== */
+.warning-banner {
+    background: #d32f2f;
+    color: #fff;
+    text-align: center;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
 /* ========== Top Navigation ========== */
 .top-nav {
     background: var(--bg-white);
@@ -158,6 +169,7 @@ a:hover { color: var(--primary-color); }
 }
 .search-btn-icon {
     display: inline-flex !important;
+    margin-left: auto !important;
     align-items: center;
     justify-content: center;
     width: 32px !important;
@@ -717,6 +729,8 @@ a:hover { color: var(--primary-color); }
     color: var(--primary-color);
 }
 .footer-links a:hover { opacity: 0.8; }
+.footer-contact { margin-top: 6px; }
+.footer-contact a { color: var(--primary-color); }
 
 /* ========== Scrollbar ========== */
 .sidebar-filter::-webkit-scrollbar { width: 4px; }
@@ -893,7 +907,7 @@ a:hover { color: var(--primary-color); }
         font-size: 13px !important;
     }
     .search-btn-icon {
-        margin: 4px !important;
+        margin: 4px 4px 4px auto !important;
     }
     .search-input-field {
         width: 100px !important;

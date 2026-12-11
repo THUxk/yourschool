@@ -58,7 +58,8 @@ if /i not "%THUXK_NO_BROWSER%"=="1" (
     start "" cmd /d /c "timeout /t 2 /nobreak >nul && start %SITE_URL%"
 )
 
-%PYTHON_CMD% -m http.server %PORT% --bind 127.0.0.1
+rem serve.py maps /thucourse/course/<sqid> to course.html like Cloudflare Pages does.
+%PYTHON_CMD% "%~dp0serve.py" %PORT%
 set "SERVER_EXIT=%ERRORLEVEL%"
 if not "%SERVER_EXIT%"=="0" echo [ERROR] The local server exited with code %SERVER_EXIT%.
 if /i not "%THUXK_NO_PAUSE%"=="1" pause
