@@ -105,7 +105,17 @@ def calculate_average(reviews: list[Review]) -> tuple[float, int]:
         rating for review in reviews
         if type(rating := review.get("rating")) in (int, float) and 1 <= rating <= 5
     ]
-    return (sum(ratings) / len(ratings) if ratings else 0, len(reviews) - len(ratings))
+    average = sum(ratings) / len(ratings) if ratings else 0.0
+    return (int(average) if average.is_integer() else average, len(reviews) - len(ratings))
+
+
+def with_statistics(entry: dict, count: int, avg: float) -> dict:
+    # 保留相等值的原始类型，例如旧教师文件中的 0.0 和索引中的 5。
+    changes = {}
+    for field, value in (("count", count), ("avg", avg)):
+        if entry.get(field) != value:
+            changes[field] = value
+    return {**entry, **changes}
 
 
 def load_object(path: Path) -> dict:
@@ -193,7 +203,7 @@ def update_comment_index(plan: Plan, stats: dict[int, tuple[int, float]]) -> dic
         count, avg = stats.get(sqid, (0, 0))
         plan.names[sqid] = key
         if count:
-            updated[key] = {**entry, "count": count, "avg": avg}
+            updated[key] = with_statistics(entry, count, avg)
         else:
             plan.stats["index_removed"] += 1
 
@@ -217,7 +227,7 @@ def update_comment_index(plan: Plan, stats: dict[int, tuple[int, float]]) -> dic
             if key in updated:
                 raise DataError(f"{path}: 补索引时课程键冲突 {key!r}")
             count, avg = stats[sqid]
-            updated[key] = {**entry, "count": count, "avg": avg}
+            updated[key] = with_statistics(entry, count, avg)
             plan.names[sqid] = key
 
     plan.stats.update(
@@ -242,7 +252,7 @@ def update_teacher_files(plan: Plan, stats: dict[int, tuple[int, float]]) -> Non
         for entry in courses:
             sqid = normalize_id(entry.get("id"), label=f"{path}: 关联课程 ID")
             count, avg = stats.get(sqid, (0, 0))
-            new_entry = {**entry, "count": count, "avg": avg}
+            new_entry = with_statistics(entry, count, avg)
             updated.append(new_entry)
             changes += new_entry != entry
         if changes:
@@ -335,7 +345,7 @@ def build_plan(keep: set[ReviewKey], remove: set[ReviewKey]) -> Plan:
             plan.stats["emptied"] += not kept
             plan.stats.update(reason for _, reason in removed)
         updated = {**original, "count": count, "results": kept}
-        if "avg" in original:
+        if "avg" in original and original["avg"] != avg:
             updated["avg"] = avg
         stage(plan, path, original, updated)
 
