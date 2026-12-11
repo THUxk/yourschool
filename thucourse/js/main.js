@@ -22,6 +22,8 @@ const State = {
   latestReviews: [],
   coursesAll: [],
   searchIndexCache: null,
+  searchIndexLoading: false,
+  searchActive: { keyword: "", onlyReviewed: false },
   fullIndexLoaded: false,
   coursesReviewOnly: false,
 
@@ -98,6 +100,55 @@ const Utils = {
     }
     const match = comment.match(/上课学期[：:]\s*(.+)/);
     return match ? match[1].trim() : "";
+  },
+
+  // 转义原始尖括号和引号；保留索引中已有的字符实体，避免显示成 &ldquo; 字面量
+  escapeHtml(text) {
+    return String(text == null ? "" : text)
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  },
+
+  // 课程详情使用短链接；元信息存本地，避免 URL 暴露长参数或重新下载全量索引
+  courseLink(sqid, meta = {}) {
+    const id = String(sqid ?? "");
+    if (!/^\d+$/.test(id)) {
+      return `course.html?sqid=${encodeURIComponent(id)}`;
+    }
+    this.saveCourseMeta(id, meta);
+    return `/thucourse/course/${id}`;
+  },
+
+  saveCourseMeta(sqid, meta) {
+    if (!meta || !Object.values(meta).some(Boolean)) return;
+    const key = `thucourse:course-meta:${sqid}`;
+    try {
+      const prev = JSON.parse(localStorage.getItem(key) || "{}") || {};
+      localStorage.setItem(
+        key,
+        JSON.stringify({
+          tid: meta.tid || prev.tid || "",
+          name: meta.name || prev.name || "",
+          teacher: meta.teacher || prev.teacher || "",
+          dept: meta.dept || prev.dept || "",
+        }),
+      );
+    } catch (e) {
+      /* localStorage 不可用时静默降级为索引查询 */
+    }
+  },
+
+  readCourseMeta(sqid) {
+    try {
+      return (
+        JSON.parse(localStorage.getItem(`thucourse:course-meta:${sqid}`) || "{}") ||
+        {}
+      );
+    } catch (e) {
+      return {};
+    }
   },
 };
 
@@ -203,7 +254,7 @@ const DataLoader = {
     }
   },
 
-  // 加载搜索索引
+  // 加载搜索索引；只返回数据，由调用方决定何时写入缓存
   async loadSearchIndex(onlyReviewed) {
     try {
       if (onlyReviewed) {
@@ -212,75 +263,69 @@ const DataLoader = {
           credentials: "omit",
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        State.searchIndexCache = await res.json();
-      } else {
-        // 全部课程：同时加载 full 和 with_comment，合并 count/avg 到 full 中
-        const [fullRes, wcRes] = await Promise.all([
-          fetch(CONFIG.RAW_BASE + "full_index.json", { credentials: "omit" }),
-          fetch(CONFIG.RAW_BASE + "with_comment_index.json", { credentials: "omit" }),
-        ]);
-        if (!fullRes.ok) throw new Error(`HTTP ${fullRes.status}`);
-        const fullData = await fullRes.json();
-        // 构建 with_comment 的 sqid → {count, avg} 映射
-        const wcMap = {};
-        if (wcRes.ok) {
-          const wcData = await wcRes.json();
-          for (const info of Object.values(wcData.courses || {})) {
-            if (info && info.sqid != null) {
-              wcMap[info.sqid] = { count: info.count || 0, avg: info.avg || 0 };
-            }
+        return await res.json();
+      }
+      // 全部课程：同时加载 full 和 with_comment，合并 count/avg 到 full 中
+      const [fullRes, wcRes] = await Promise.all([
+        fetch(CONFIG.RAW_BASE + "full_index.json", { credentials: "omit" }),
+        fetch(CONFIG.RAW_BASE + "with_comment_index.json", { credentials: "omit" }),
+      ]);
+      if (!fullRes.ok) throw new Error(`HTTP ${fullRes.status}`);
+      const fullData = await fullRes.json();
+      // 构建 with_comment 的 sqid → {count, avg} 映射
+      const wcMap = {};
+      if (wcRes.ok) {
+        const wcData = await wcRes.json();
+        for (const info of Object.values(wcData.courses || {})) {
+          if (info && info.sqid != null) {
+            wcMap[info.sqid] = { count: info.count || 0, avg: info.avg || 0 };
           }
         }
-        // 将 count/avg 合并到 full 的每门课程中
-        const mergedCourses = {};
-        for (const [key, info] of Object.entries(fullData.courses || {})) {
-          if (!info || typeof info !== "object") continue;
-          const wc = wcMap[info.sqid];
-          mergedCourses[key] = {
-            ...info,
-            count: wc ? wc.count : 0,
-            avg: wc ? wc.avg : 0,
-          };
-        }
-        State.searchIndexCache = { courses: mergedCourses };
       }
+      // 将 count/avg 合并到 full 的每门课程中
+      const mergedCourses = {};
+      for (const [key, info] of Object.entries(fullData.courses || {})) {
+        if (!info || typeof info !== "object") continue;
+        const wc = wcMap[info.sqid];
+        mergedCourses[key] = {
+          ...info,
+          count: wc ? wc.count : 0,
+          avg: wc ? wc.avg : 0,
+        };
+      }
+      return { courses: mergedCourses };
     } catch (e) {
       console.error("[loadSearchIndex] Error:", e);
-      State.searchIndexCache = { courses: {} };
+      return { courses: {} };
     }
   },
 
-  // 加载课程详情
-  async loadCourseDetail(sqid, tid) {
-    let courseData = null;
-    let teacherData = null;
-
-    // 加载课程数据
+  // 加载课程点评数据（仅点评列表，不含课程元信息）
+  async loadCourseData(sqid) {
     try {
       const res = await fetch(CONFIG.RAW_BASE + "courses/" + sqid + ".json", {
         credentials: "omit",
       });
       if (!res.ok) throw new Error("not found");
-      courseData = await res.json();
+      return await res.json();
     } catch (e) {
-      console.error(`[loadCourseDetail] Error loading course ${sqid}:`, e);
+      console.error(`[loadCourseData] Error loading course ${sqid}:`, e);
+      return null;
     }
+  },
 
-    // 加载教师数据
-    if (tid) {
-      try {
-        const res = await fetch(CONFIG.RAW_BASE + "teachers/" + tid + ".json", {
-          credentials: "omit",
-        });
-        if (res.ok) {
-          teacherData = await res.json();
-        }
-      } catch (e) {
-        console.error(`[loadCourseDetail] Error loading teacher ${tid}:`, e);
-      }
+  // 加载教师数据
+  async loadTeacherData(tid) {
+    if (!tid) return null;
+    try {
+      const res = await fetch(CONFIG.RAW_BASE + "teachers/" + tid + ".json", {
+        credentials: "omit",
+      });
+      if (res.ok) return await res.json();
+    } catch (e) {
+      console.error(`[loadTeacherData] Error loading teacher ${tid}:`, e);
     }
-
-    return { courseData, teacherData };
+    return null;
   },
 };
 
@@ -439,7 +484,7 @@ const Renderer = {
       card.className = "review-card";
       const timeStr = item.modified_at || item.created_at || "";
       card.innerHTML = `
-        <a href="/thucourse/course.html?sqid=${(item.course || {}).id}&name=${encodeURIComponent(name)}&teacher=${encodeURIComponent(teacher)}" class="review-course-link">${courseName}</a>
+        <a href="${Utils.courseLink((item.course || {}).id, { name, teacher })}" class="review-course-link">${courseName}</a>
         <div class="review-rating-text">推荐指数：${item.rating}${item.score ? " 成绩：" + item.score : ""}</div>
         <div class="review-comment">${item.comment || "无点评内容"}</div>
         <div class="review-meta"><span>${isLocal ? "本地" : "#" + item.id}</span><span>${timeStr}</span></div>
@@ -489,7 +534,7 @@ const Renderer = {
       div.innerHTML = `
         <div class="course-info">
           <h3>
-            <a href="/thucourse/course.html?sqid=${c.sqid}&tid=${c.tid}&name=${encodeURIComponent(c.kcm)}&teacher=${encodeURIComponent(c.jsm)}&dept=${encodeURIComponent(c.kkdw)}">
+            <a href="${Utils.courseLink(c.sqid, { tid: c.tid, name: c.kcm, teacher: c.jsm, dept: c.kkdw })}">
               ${c.kcm}<span style="font-weight:400;color:#8a4abf;margin-left:4px;">（${c.jsm}）</span>
             </a>
           </h3>
@@ -650,16 +695,19 @@ const Renderer = {
     paged.forEach((c) => {
       const avg = c.count > 0 ? parseFloat(c.avg).toFixed(1) : "-";
       const count = c.count || 0;
+      const name = Utils.escapeHtml(c.kcm);
+      const teacher = Utils.escapeHtml(c.jsm);
+      const dept = Utils.escapeHtml(c.kkdw);
       const div = document.createElement("div");
       div.className = "search-result-item";
       div.innerHTML = `
         <div class="search-result-info">
           <h3>
-            <a href="/thucourse/course.html?sqid=${c.sqid}&tid=${c.tid}&name=${encodeURIComponent(c.kcm)}&teacher=${encodeURIComponent(c.jsm)}&dept=${encodeURIComponent(c.kkdw)}">
-              ${c.kcm}<span style="font-weight:400;color:#8a4abf;margin-left:4px;">（${c.jsm}）</span>
+            <a href="${Utils.courseLink(c.sqid, { tid: c.tid, name: c.kcm, teacher: c.jsm, dept: c.kkdw })}">
+              ${name}<span style="font-weight:400;color:#8a4abf;margin-left:4px;">（${teacher}）</span>
             </a>
           </h3>
-          <div class="search-result-dept">${c.kkdw}</div>
+          <div class="search-result-dept">${dept}</div>
         </div>
         <div class="search-result-score">
           <div class="search-score-num">${avg}</div>
@@ -679,6 +727,12 @@ const Renderer = {
       pageSize: size,
       onPageChange: (np, ns) => {
         State.setPageState("search", { page: np, size: ns });
+        // 使用已生效的搜索条件，而不是用户尚未提交的输入框内容
+        // 索引重载期间仍是旧结果，此时不把旧条件写进 URL
+        if (!State.searchIndexLoading) {
+          const active = State.searchActive;
+          Controller.syncSearchUrl(active.keyword, active.onlyReviewed, np, ns);
+        }
         this.renderSearchList();
       },
     });
@@ -687,9 +741,20 @@ const Renderer = {
 
 // 业务逻辑控制器
 const Controller = {
+  // 搜索索引重载期间用 generation 丢弃过期回调，并暂存提交过的关键词
+  searchLoadGeneration: 0,
+  pendingSearchKeyword: null,
+
   // 路由处理
   async routePage() {
     const path = location.pathname;
+
+    // 清洁链接由本地服务/Cloudflare 重写到 course.html，但浏览器地址栏仍是短路径
+    if (/^\/thucourse\/course\/\d+\/?$/.test(path)) {
+      await this.initPage("course");
+      return;
+    }
+
     const routeMap = {
       "/thucourse": "index",
       "/thucourse/": "index",
@@ -796,9 +861,8 @@ const Controller = {
   // 初始化课程详情
   async initCourseDetail() {
     const params = new URLSearchParams(location.search);
-    const sqid = params.get("sqid");
-    let tid = params.get("tid") || null;
-    let deptName = params.get("dept") || "";
+    const pathMatch = location.pathname.match(/^\/thucourse\/course\/(\d+)\/?$/);
+    const sqid = params.get("sqid") || pathMatch?.[1] || null;
 
     if (!sqid) {
       Utils.qs(".container").innerHTML =
@@ -806,31 +870,45 @@ const Controller = {
       return;
     }
 
-    // 如果 URL 缺少 tid 或 dept，从索引中查找补全
-    if (!tid || !deptName) {
-      const idxInfo = await this.lookupFromIndex(sqid);
-      if (idxInfo) {
-        if (!tid) tid = idxInfo.tid;
-        if (!deptName) deptName = idxInfo.kkdw || "";
-      }
+    // 从旧长链接进入时也统一显示为短链接
+    const cleanPath = `/thucourse/course/${sqid}`;
+    if (location.pathname !== cleanPath) {
+      window.history.replaceState(window.history.state, "", cleanPath);
     }
 
-    const { courseData, teacherData } = await DataLoader.loadCourseDetail(
-      sqid,
-      tid,
-    );
+    // 优先用 URL 参数，其次用渲染链接时保存的元信息，避免下载全量索引
+    const meta = Utils.readCourseMeta(sqid);
+    let tid = params.get("tid") || meta.tid || null;
+    let deptName = params.get("dept") || meta.dept || "";
+    let courseName = params.get("name") || meta.name || "";
+    let teacherName = params.get("teacher") || meta.teacher || "";
+
+    // 链接自带课程名和教师时无需全量索引；仅缺院系或 tid 可接受降级显示
+    const hasIdentity = Boolean(courseName && teacherName);
+    const allowFullIndex = !hasIdentity;
+    // 点评数据与索引并行请求，避免大索引阻塞课程 JSON
+    const [idxInfo, courseData] = await Promise.all([
+      hasIdentity && tid
+        ? Promise.resolve(null)
+        : this.lookupFromIndex(sqid, { allowFullIndex }),
+      DataLoader.loadCourseData(sqid),
+    ]);
+
+    if (idxInfo) {
+      if (!tid && idxInfo.tid != null) tid = String(idxInfo.tid);
+      if (!deptName) deptName = idxInfo.kkdw || "";
+      if (!courseName) courseName = idxInfo.kcm || "";
+      if (!teacherName) teacherName = idxInfo.jsm || "";
+    }
+
+    const teacherData = await DataLoader.loadTeacherData(tid);
 
     // 处理课程数据
     const reviews = courseData?.results || [];
     const reviewCount = courseData?.count || reviews.length;
 
     // 获取基本信息
-    let courseName = params.get("name") || "";
-    let teacherName = params.get("teacher") || "";
-
-    if (teacherData && !teacherName) {
-      teacherName = teacherData.name || "";
-    }
+    if (teacherData?.name) teacherName = teacherData.name;
     if (!courseName) courseName = "未知课程";
     if (!teacherName) teacherName = "未知教师";
 
@@ -867,26 +945,39 @@ const Controller = {
     Renderer.renderCourseDetailReviews();
   },
 
-  // 从 with_comment_index 查找课程的 tid 和院系
-  async lookupFromIndex(sqid) {
-    try {
-      const res = await fetch(CONFIG.RAW_BASE + "with_comment_index.json", {
-        credentials: "omit",
-      });
-      if (res.ok) {
-        const ciRaw = await res.json();
-        if (ciRaw?.courses) {
-          for (const info of Object.values(ciRaw.courses)) {
-            if (info && String(info.sqid) === String(sqid)) {
-              return { tid: info.tid, kkdw: info.kkdw || "" };
-            }
-          }
+  // 从索引按 sqid 查找课程信息（优先有点评索引，必要时才回退全量索引）
+  async lookupFromIndex(sqid, { allowFullIndex = true } = {}) {
+    const key = String(sqid);
+    const findIn = (raw) => {
+      const courses = raw?.courses;
+      if (!courses) return null;
+      for (const info of Object.values(courses)) {
+        if (info && String(info.sqid) === key) {
+          return {
+            tid: info.tid,
+            kkdw: (info.kkdw || "").trim(),
+            kcm: info.kcm || "",
+            jsm: info.jsm || "",
+          };
         }
       }
-    } catch (e) {
-      /* 静默失败 */
-    }
-    return null;
+      return null;
+    };
+    const load = async (file) => {
+      try {
+        const res = await fetch(CONFIG.RAW_BASE + file, {
+          credentials: "omit",
+        });
+        return res.ok ? await res.json() : null;
+      } catch (e) {
+        return null;
+      }
+    };
+
+    const fromReviewed = findIn(await load("with_comment_index.json"));
+    if (fromReviewed) return fromReviewed;
+    // 课程名/教师已知时，缺院系或 tid 无需下载 7.2 MB 全量索引
+    return allowFullIndex ? findIn(await load("full_index.json")) : null;
   },
 
   // 渲染课程详情页面
@@ -964,9 +1055,8 @@ const Controller = {
         const frag = document.createDocumentFragment();
         tcs.slice(0, 15).forEach((tc) => {
           const li = document.createElement("li");
-          const tcTid = tid || "";
           li.innerHTML = `
-            <a href="course.html?sqid=${tc.id}&tid=${tcTid}&name=${encodeURIComponent(tc.name)}&teacher=${encodeURIComponent(teacher)}">
+            <a href="${Utils.courseLink(tc.id, { tid, name: tc.name, teacher })}">
               ${tc.name}
             </a>
             ${tc.count > 0 ? `<span class="teacher-course-score">（${parseFloat(tc.avg).toFixed(1)}，${tc.count}人）</span>` : ""}
@@ -1015,34 +1105,125 @@ const Controller = {
     }
   },
 
+  // 从 URL 恢复搜索条件（keyword / reviewed / page / size）
+  parseSearchParams() {
+    const params = new URLSearchParams(location.search);
+    const page = parseInt(params.get("page") || "1", 10);
+    const sizeParam = parseInt(params.get("size") || "", 10);
+    return {
+      keyword: params.get("keyword") || "",
+      onlyReviewed: params.get("reviewed") === "1",
+      page: Number.isFinite(page) && page > 0 ? page : 1,
+      size: CONFIG.PAGE_SIZES.includes(sizeParam)
+        ? sizeParam
+        : State.getPageState("search").size,
+    };
+  },
+
+  // 将搜索条件写回地址栏，便于从详情页返回时恢复
+  syncSearchUrl(keyword, onlyReviewed, page, size = State.getPageState("search").size) {
+    const url = new URL(window.location.href);
+    if (keyword) url.searchParams.set("keyword", keyword);
+    else url.searchParams.delete("keyword");
+    if (onlyReviewed) url.searchParams.set("reviewed", "1");
+    else url.searchParams.delete("reviewed");
+    if (page > 1) url.searchParams.set("page", String(page));
+    else url.searchParams.delete("page");
+    const normalizedSize = CONFIG.PAGE_SIZES.includes(size)
+      ? size
+      : CONFIG.PAGE_SIZES[0];
+    if (normalizedSize !== CONFIG.PAGE_SIZES[0])
+      url.searchParams.set("size", String(normalizedSize));
+    else url.searchParams.delete("size");
+
+    if (url.href === window.location.href) return;
+    // 始终 replace，避免搜索条件在浏览历史里堆叠
+    window.history.replaceState(window.history.state, "", url);
+  },
+
+  // 重新加载搜索索引；并发调用只保留最后一次，期间提交只暂存关键词
+  async reloadSearchIndex(onlyReviewed, keyword, options = {}) {
+    const generation = ++this.searchLoadGeneration;
+    this.pendingSearchKeyword = null;
+    State.searchIndexLoading = true;
+    State.searchIndexCache = null;
+    const indexCache = await DataLoader.loadSearchIndex(onlyReviewed);
+    if (generation !== this.searchLoadGeneration) return null;
+    // 只有最后一次加载能写缓存，避免过期响应覆盖最新索引
+    State.searchIndexCache = indexCache;
+    State.searchIndexLoading = false;
+    const pending = this.pendingSearchKeyword;
+    const kw = pending ?? keyword ?? "";
+    this.pendingSearchKeyword = null;
+    // 提交新关键词等价于一次新搜索，从第一页开始，即使它是在初始加载期间提交的
+    const searchOptions = pending == null ? options : { ...options, page: 1 };
+    return this.doSearchInternal(kw, { ...searchOptions, onlyReviewed });
+  },
+
   // 初始化搜索页
   async initSearchPage() {
-    const params = new URLSearchParams(location.search);
-    const kw = params.get("keyword") || "";
-    Utils.$("search-keyword-input").value = kw;
-    const onlyReviewed = Utils.$("search-only-reviewed")?.checked;
-    await DataLoader.loadSearchIndex(onlyReviewed);
-    this.doSearchInternal(kw);
+    const { keyword, onlyReviewed, page, size } = this.parseSearchParams();
+    const input = Utils.$("search-keyword-input");
+    if (input) input.value = keyword;
+    const checkbox = Utils.$("search-only-reviewed");
+    if (checkbox) checkbox.checked = onlyReviewed;
+    State.setPageState("search", { size });
+    const finalPage = await this.reloadSearchIndex(onlyReviewed, keyword, {
+      page,
+      syncUrl: false,
+    });
+    // 若期间用户切换了复选框，交给新的重载流程写 URL
+    if (finalPage == null) return;
+    // 初始加载不写 URL；这里统一写回夹紧后的页码和每页条数
+    const active = State.searchActive;
+    this.syncSearchUrl(
+      active.keyword,
+      active.onlyReviewed,
+      State.getPageState("search").page,
+      State.getPageState("search").size,
+    );
   },
 
   // 执行搜索
-  doSearchInternal(keyword) {
-    if (!State.searchIndexCache?.courses) {
-      State.searchResults = [];
-      State.setPageState("search", { page: 1 });
-      Renderer.renderSearchList();
-      return;
+  doSearchInternal(keyword, options = {}) {
+    const { page = 1, syncUrl = true } = options;
+    const kw = keyword || "";
+    const onlyReviewed =
+      options.onlyReviewed ?? Utils.$("search-only-reviewed")?.checked ?? false;
+
+    // 索引重载中不要渲染空结果或写 URL，等重载结束后用最新关键词重跑
+    if (State.searchIndexLoading) {
+      Controller.pendingSearchKeyword = kw;
+      return null;
     }
 
-    const onlyReviewed = Utils.$("search-only-reviewed")?.checked;
-    const lower = Utils.normalizeParens(keyword || "").toLowerCase();
+    State.searchActive = { keyword: kw, onlyReviewed };
+
+    // 写入结果并最终同步地址栏
+    const applyResults = (results, requestedPage) => {
+      const size = State.getPageState("search").size || CONFIG.PAGE_SIZES[0];
+      const maxPage = Math.max(1, Math.ceil(results.length / size));
+      const targetPage = Math.min(Math.max(1, requestedPage), maxPage);
+
+      State.searchResults = results;
+      State.setPageState("search", { page: targetPage });
+      Renderer.renderSearchList();
+      if (syncUrl) this.syncSearchUrl(kw, onlyReviewed, targetPage);
+      return targetPage;
+    };
+
+    if (!State.searchIndexCache?.courses) {
+      return applyResults([], 1);
+    }
+
+    const lower = Utils.normalizeParens(kw).toLowerCase();
     const courses = State.searchIndexCache.courses;
     const results = [];
 
     for (const [key, info] of Object.entries(courses)) {
       if (!info || typeof info !== "object") continue;
 
-      if (keyword) {
+      if (kw) {
         const normKey = Utils.normalizeParens(key).toLowerCase();
         if (!normKey.includes(lower)) continue;
       }
@@ -1061,9 +1242,7 @@ const Controller = {
     }
 
     results.sort((a, b) => b.count - a.count);
-    State.searchResults = results;
-    State.setPageState("search", { page: 1 });
-    Renderer.renderSearchList();
+    return applyResults(results, page);
   },
 
   // 应用过滤器
@@ -1669,10 +1848,14 @@ function initNewReviewPage() {
     const selectedDiv = Utils.$("review-course-selected");
 
     // 加载搜索索引（与搜索页一致，默认加载全量课程索引）
-    DataLoader.loadSearchIndex(false).catch((err) => {
-      console.error("Failed to load search index:", err);
-      showError("课程列表加载失败，请刷新重试");
-    });
+    DataLoader.loadSearchIndex(false)
+      .then((cache) => {
+        State.searchIndexCache = cache;
+      })
+      .catch((err) => {
+        console.error("Failed to load search index:", err);
+        showError("课程列表加载失败，请刷新重试");
+      });
 
     let searchTimer = null;
     searchInput.addEventListener("input", () => {
@@ -1856,10 +2039,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const searchKeywordInput = Utils.$("search-keyword-input");
   if (searchOnlyReviewed) {
     searchOnlyReviewed.addEventListener("change", () => {
-      State.searchIndexCache = null;
-      DataLoader.loadSearchIndex(searchOnlyReviewed.checked).then(() => {
-        Controller.doSearchInternal(searchKeywordInput?.value?.trim() || "");
-      });
+      // generation 保证只有最后一次索引重载会执行搜索
+      Controller.reloadSearchIndex(
+        searchOnlyReviewed.checked,
+        searchKeywordInput?.value?.trim() || "",
+      );
     });
   }
 

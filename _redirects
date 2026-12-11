@@ -1,11 +1,10 @@
 # Cloudflare Pages Redirects
 # Docs: https://developers.cloudflare.com/pages/configuration/redirects/
 #
-# ⚠️ Cloudflare Pages 使用前缀匹配（prefix match），且重定向会被持续跟踪。
-#    单段路径如 /about 会匹配 /about.html，导致 301 死循环！
-#    因此清洁 URL 由 404.html 中的 JS 处理。
-#
-# 只有两段式路径（如 /course/12345）不会与 /course.html 产生前缀冲突
+# 两段式路径 /thucourse/course/<id> 不会与 /thucourse/course.html 前缀冲突。
+# 200 代理重写保留浏览器地址栏的短链接；course.html 从 pathname 读取 sqid，
+# 因此目标 URL 不需要再拼接 :sqid 查询参数。
 
-# 课程详情短链接: /course/12345 → /course.html?sqid=12345
-/thucourse/course/:sqid   /thucourse/course.html?sqid=:sqid   301
+# 课程详情短链接: /thucourse/course/<id>[/] → /thucourse/course.html
+/thucourse/course/:sqid/   /thucourse/course.html   200
+/thucourse/course/:sqid    /thucourse/course.html   200

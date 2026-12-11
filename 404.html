@@ -257,5 +257,15 @@
             <p>© 2026 THUxk </p>
         </footer>
     </div>
+
+    <script>
+        // _redirects 未命中时的兜底：短课程链接仍可打开课程页，随后 main.js 会恢复短地址栏
+        (function () {
+            var match = location.pathname.match(/^\/thucourse\/course\/(\d+)\/?$/);
+            if (match) {
+                location.replace('/thucourse/course.html?sqid=' + match[1]);
+            }
+        })();
+    </script>
 </body>
 </html>

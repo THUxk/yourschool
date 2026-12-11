@@ -52,24 +52,24 @@
         (function() {
             var path = window.location.pathname;
 
-            // 课程详情短链接: /course/12345 → /course.html?sqid=12345
+            // 课程详情短链接: /thucourse/course/12345 → /thucourse/course.html?sqid=12345
             // （_redirects 已处理，这里作为兜底）
-            var courseMatch = path.match(/^\/course\/(\d+)/);
+            var courseMatch = path.match(/^\/thucourse\/course\/(\d+)\/?$/);
             if (courseMatch) {
-                window.location.replace('course.html?sqid=' + courseMatch[1]);
+                window.location.replace('/thucourse/course.html?sqid=' + courseMatch[1]);
                 return;
             }
 
             // 清洁 URL 映射表：无后缀 → .html
             var cleanMap = {
-                '/thucourse/index':      'thucourse/index.html',
-                '/thucourse/courses':    'thucourse/courses.html',
-                '/thucourse/course':     'thucourse/course.html',
-                '/thucourse/search':     'thucourse/search.html',
-                '/thucourse/statistics': 'thucourse/statistics.html',
-                '/thucourse/about':      'thucourse/about.html',
-                '/thucourse/faq':        'thucourse/faq.html',
-                '/thucourse/new-review': 'thucourse/new-review.html'
+                '/thucourse/index':      '/thucourse/index.html',
+                '/thucourse/courses':    '/thucourse/courses.html',
+                '/thucourse/course':     '/thucourse/course.html',
+                '/thucourse/search':     '/thucourse/search.html',
+                '/thucourse/statistics': '/thucourse/statistics.html',
+                '/thucourse/about':      '/thucourse/about.html',
+                '/thucourse/faq':        '/thucourse/faq.html',
+                '/thucourse/new-review': '/thucourse/new-review.html'
             };
 
             if (cleanMap[path]) {
