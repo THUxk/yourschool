@@ -1,5 +1,17 @@
 [
   {
+    "id": 4058,
+    "course": {
+      "id": 5092
+    },
+    "rating": 1,
+    "comment": "考核方式：\n              \n授课质量与给分：\n              \n点评人：\n              \n上课学期：",
+    "created_at": "2026/12/11 18:12",
+    "score": null,
+    "_course_name": "大学物理B(1)",
+    "_course_teacher": "张留碗"
+  },
+  {
     "id": 4057,
     "course": {
       "id": 4613
@@ -1186,17 +1198,5 @@
     "score": null,
     "_course_name": "英语阅读写作(B)",
     "_course_teacher": "周允程"
-  },
-  {
-    "id": 3958,
-    "course": {
-      "id": 26846
-    },
-    "rating": 5,
-    "comment": "考核方式：小组pre+期末论文\n              \n授课质量与给分：过老师课程质量很高，有许多鲜活的事例而非刻板印象的说教，给分不错，推荐选课。\n              \n点评人：\n              \n上课学期：2025春",
-    "created_at": "2026/09/22 13:15",
-    "score": "4.0",
-    "_course_name": "腐败的政治经济学",
-    "_course_teacher": "过勇"
   }
 ]

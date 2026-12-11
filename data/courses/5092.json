@@ -1,5 +1,5 @@
 {
-  "count": 7,
+  "count": 8,
   "next": null,
   "previous": null,
   "results": [
@@ -50,6 +50,13 @@
       "rating": 1,
       "comment": "考核方式：\n              \n授课质量与给分：\n              \n点评人：\n              \n上课学期：",
       "created_at": "2026/12/11 16:36",
+      "score": null
+    },
+    {
+      "id": 4058,
+      "rating": 1,
+      "comment": "考核方式：\n              \n授课质量与给分：\n              \n点评人：\n              \n上课学期：",
+      "created_at": "2026/12/11 18:12",
       "score": null
     }
   ]
