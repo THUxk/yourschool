@@ -1,5 +1,17 @@
 [
   {
+    "id": 4054,
+    "course": {
+      "id": 4613
+    },
+    "rating": 1,
+    "comment": "快跑",
+    "created_at": "2026/12/11 17:34",
+    "score": null,
+    "_course_name": "计算机程序设计基础",
+    "_course_teacher": "郑莉"
+  },
+  {
     "id": 4053,
     "course": {
       "id": 33146
@@ -1186,17 +1198,5 @@
     "score": "B+",
     "_course_name": "未来工程创新设计",
     "_course_teacher": "李威"
-  },
-  {
-    "id": 3954,
-    "course": {
-      "id": 27779
-    },
-    "rating": 5,
-    "comment": "考核方式：考勤\n              \n授课质量与给分：PF课，无作业无考试，人文科组通识课，三次小班研讨、一次校外实践（长庚医院），其他均为大班授课，超级水，非常推荐\n              \n点评人：zh\n              \n上课学期：2026-2027-autumn",
-    "created_at": "2026/09/20 23:24",
-    "score": null,
-    "_course_name": "医学与人类文明的进步",
-    "_course_teacher": "董家鸿"
   }
 ]
