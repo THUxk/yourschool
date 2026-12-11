@@ -1,5 +1,17 @@
 [
   {
+    "id": 4052,
+    "course": {
+      "id": 5092
+    },
+    "rating": 1,
+    "comment": "考核方式：\n              \n授课质量与给分：\n              \n点评人：\n              \n上课学期：",
+    "created_at": "2026/12/11 16:36",
+    "score": null,
+    "_course_name": "大学物理B(1)",
+    "_course_teacher": "张留碗"
+  },
+  {
     "id": 4051,
     "course": {
       "id": 5092
@@ -1186,17 +1198,5 @@
     "score": "P",
     "_course_name": "软硬件编程综合",
     "_course_teacher": "刘超"
-  },
-  {
-    "id": 3952,
-    "course": {
-      "id": 36899
-    },
-    "rating": 1,
-    "comment": "考核方式：\n              \n授课质量与给分：\n              \n点评人：\n              \n上课学期：",
-    "created_at": "2026/09/18 11:46",
-    "score": "B",
-    "_course_name": "思政实践",
-    "_course_teacher": "孙宇辰"
   }
 ]
