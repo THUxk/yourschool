@@ -55,6 +55,7 @@ jobs:
           mkdir -p data/courses
 
       - name: Process each new review, merge into course files, and collect data
+        id: process-reviews
         working-directory: ./main-workspace
         run: |
           set -euo pipefail
@@ -76,15 +77,18 @@ jobs:
             exit 1
           fi
 
-          # Determine starting comment ID
-          LATEST_FILE="data/reviews_latest.json"
-          if [ -f "$LATEST_FILE" ] && [ "$(jq length "$LATEST_FILE")" -gt 0 ]; then
-            current_max_id=$(jq -r '.[0].id' "$LATEST_FILE")
-            echo "Starting from existing max comment ID: $current_max_id"
-          else
-            current_max_id=0
-            echo "Starting from scratch, initial comment ID will be 1"
+          # Keep the assigned ID even if moderation removes rows from the feed.
+          recorded_max_id=$(jq -er '.last_review_id // 0' data/manifest.json)
+          if [ "$recorded_max_id" -eq 0 ] && compgen -G 'data/courses/*.json' > /dev/null; then
+            recorded_max_id=$(jq -ser '[.[].results[].id | tonumber] | max // 0' data/courses/*.json)
           fi
+          LATEST_FILE="data/reviews_latest.json"
+          feed_max_id=0
+          if [ -f "$LATEST_FILE" ]; then
+            feed_max_id=$(jq -er '[.[].id | tonumber] | max // 0' "$LATEST_FILE")
+          fi
+          current_max_id=$((recorded_max_id > feed_max_id ? recorded_max_id : feed_max_id))
+          echo "Starting from max comment ID: $current_max_id"
 
           for file in ${{ env.FILES }}; do
             if [ -z "$file" ] || [ ! -f "../$file" ]; then
@@ -94,7 +98,7 @@ jobs:
             echo "Processing $file..."
 
             # Validate file structure
-            if ! jq 'has("id") and has("rating") and has("comment")' "../$file" > /dev/null 2>&1; then
+            if ! jq -e 'has("id") and has("rating") and has("comment")' "../$file" > /dev/null 2>&1; then
               echo "⚠️ SKIP (invalid format): $file"
               continue
             fi
@@ -141,7 +145,10 @@ jobs:
 
             # --- Extract count and avg as raw JSON ---
             COUNT_JSON=$(jq '.count' "$target_file")
-            AVG_JSON=$(jq '[.results[].rating] | (add / length) // 0' "$target_file")
+            AVG_JSON=$(jq '
+              [.results[].rating | numbers | select(. >= 1 and . <= 5)] |
+              if length == 0 then 0 else add / length end
+            ' "$target_file")
 
             # --- Get full course entry from full_index.json ---
             FULL_COURSE_ENTRY=$(jq -c --argjson target_sqid "$course_sqid_json" '
@@ -235,6 +242,7 @@ jobs:
           done
 
           echo "Final comment ID after processing: $current_max_id"
+          echo "last_review_id=$current_max_id" >> "$GITHUB_OUTPUT"
           echo $REVIEW_COUNT > ../review_count.txt
 
           # --- Update teacher files with new count/avg ---
@@ -275,7 +283,7 @@ jobs:
 
           NEW_REVIEWS=$(cat ../new_reviews_for_latest.json)
           jq --argjson new_reviews "$NEW_REVIEWS" --argjson max_count "$MAX_COUNT" '
-            ($new_reviews + .) | .[0:$max_count]
+            ($new_reviews + .) | sort_by(.id | tonumber) | reverse | .[0:$max_count]
           ' "$LATEST_FILE" > temp_latest.json
 
           mv temp_latest.json "$LATEST_FILE"
@@ -283,6 +291,8 @@ jobs:
 
       - name: Update manifest.json total_reviews
         working-directory: ./main-workspace
+        env:
+          LAST_REVIEW_ID: ${{ steps.process-reviews.outputs.last_review_id }}
         run: |
           set -euo pipefail
           MANIFEST="data/manifest.json"
@@ -298,7 +308,9 @@ jobs:
 
           if [ "$INCREMENT" -gt 0 ]; then
             echo "Incrementing total_reviews by $INCREMENT"
-            jq --argjson inc "$INCREMENT" '.total_reviews += $inc' "$MANIFEST" > temp_manifest.json
+            jq --argjson inc "$INCREMENT" --argjson last_id "$LAST_REVIEW_ID" '
+              .total_reviews += $inc | .last_review_id = $last_id
+            ' "$MANIFEST" > temp_manifest.json
             mv temp_manifest.json "$MANIFEST"
           else
             echo "No new reviews, manifest unchanged."
