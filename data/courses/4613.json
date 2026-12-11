@@ -1,5 +1,5 @@
 {
-  "count": 18,
+  "count": 15,
   "next": null,
   "previous": null,
   "results": [
@@ -102,31 +102,10 @@
       "score": "W"
     },
     {
-      "id": 4054,
-      "rating": 1,
-      "comment": "快跑",
-      "created_at": "2026/12/11 17:34",
-      "score": null
-    },
-    {
       "id": 4055,
       "rating": 1,
       "comment": "考核方式：平时成绩40%（课堂练习，习题课视频，实验课考勤，实验课实验与作业），期末考核60%（大作业或随堂测验二选一）\n              \n授课质量与给分：快跑\n              \n点评人：\n              \n上课学期：2026秋",
       "created_at": "2026/12/11 17:37",
-      "score": null
-    },
-    {
-      "id": 4056,
-      "rating": 1,
-      "comment": "考核方式：\n              \n授课质量与给分石\n              \n点评人：\n              \n上课学期：",
-      "created_at": "2026/12/11 17:49",
-      "score": null
-    },
-    {
-      "id": 4057,
-      "rating": 1,
-      "comment": "考核方式：\n              \n授课质量与给分：\n              \n点评人：\n              \n上课学期：",
-      "created_at": "2026/12/11 17:54",
       "score": null
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "count": 5,
+  "count": 4,
   "next": null,
   "previous": null,
   "results": [
@@ -29,13 +29,6 @@
       "rating": 1,
       "comment": "考核方式：作业+考勤+期末\n\n授课质量与给分：纯屎。上这门课真是有福了。你作业给个斯蒂芬不是纯恶心人。\n\n点评人：\n\n上课学期：",
       "created_at": "2025/05/21 15:17",
-      "score": null
-    },
-    {
-      "id": 1475,
-      "rating": 1,
-      "comment": "考核方式：\n\n授课质量与给分：\n纯屎\n点评人：\n\n上课学期：",
-      "created_at": "2024/12/09 09:37",
       "score": null
     }
   ]

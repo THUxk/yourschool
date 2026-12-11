@@ -1,5 +1,5 @@
 {
-  "count": 6,
+  "count": 5,
   "next": null,
   "previous": null,
   "results": [
@@ -36,13 +36,6 @@
       "rating": 2,
       "comment": "考核方式：\n\n授课质量与给分：讲课是真不行\n\n点评人：\n\n上课学期：",
       "created_at": "2025/03/03 20:45",
-      "score": null
-    },
-    {
-      "id": 4048,
-      "rating": 1,
-      "comment": "考核方式：\n              \n授课质量与给分：\n              \n点评人：\n              \n上课学期：",
-      "created_at": "2026/12/11 16:20",
       "score": null
     }
   ]
