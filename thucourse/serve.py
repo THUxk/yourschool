@@ -1,7 +1,8 @@
 """Local static server that understands clean course URLs.
 
-Python's http.server would otherwise return 404 for /thucourse/course/<sqid>.
-Cloudflare Pages rewrites that path to course.html in production; this handler
+Python's http.server would otherwise return 404 for clean course URLs.
+Cloudflare Pages rewrites /thucourse/course/<sqid> to the extensionless
+/thucourse/course route, which Pages serves from course.html. This handler
 does the same locally so the address bar can stay clean during preview.
 """
 
@@ -12,7 +13,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 WEB_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-COURSE_PATH = re.compile(r"^/thucourse/course/(\d+)/?$")
+COURSE_PATH = re.compile(r"^/thucourse/course(?:/\d+/?|/?)$")
 
 
 class CourseURLHandler(SimpleHTTPRequestHandler):

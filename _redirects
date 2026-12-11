@@ -2,9 +2,10 @@
 # Docs: https://developers.cloudflare.com/pages/configuration/redirects/
 #
 # 两段式路径 /thucourse/course/<id> 不会与 /thucourse/course.html 前缀冲突。
-# 200 代理重写保留浏览器地址栏的短链接；course.html 从 pathname 读取 sqid，
-# 因此目标 URL 不需要再拼接 :sqid 查询参数。
+# 目标必须用无后缀的 /thucourse/course：Cloudflare Pages 会把 .html 自动 308 到
+# 无后缀路径；若重写到 course.html 会触发跳转并丢掉短路径里的 sqid。
+# 200 代理重写保留浏览器地址栏的短链接；course.html 从 pathname 读取 sqid。
 
-# 课程详情短链接: /thucourse/course/<id>[/] → /thucourse/course.html
-/thucourse/course/:sqid/   /thucourse/course.html   200
-/thucourse/course/:sqid    /thucourse/course.html   200
+# 课程详情短链接: /thucourse/course/<id>[/] → /thucourse/course（由 Pages 映射到 course.html）
+/thucourse/course/:sqid/   /thucourse/course   200
+/thucourse/course/:sqid    /thucourse/course   200
