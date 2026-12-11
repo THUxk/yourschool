@@ -1,5 +1,17 @@
 [
   {
+    "id": 4065,
+    "course": {
+      "id": 36274
+    },
+    "rating": 4,
+    "comment": "考核方式：期中+期末，全勤有一点点帮助\n              \n授课质量与给分：讲课比较常规吧，没有特别出彩的地方，但是质量不错，也不是那种讲的不好的课，整体中规中矩\n              \n点评人：\n              \n上课学期：",
+    "created_at": "2026/12/11 19:50",
+    "score": null,
+    "_course_name": "基础物理学(3)",
+    "_course_teacher": "张志财"
+  },
+  {
     "id": 4064,
     "course": {
       "id": 23193
@@ -1186,17 +1198,5 @@
     "score": "P",
     "_course_name": "软硬件编程综合",
     "_course_teacher": "刘超"
-  },
-  {
-    "id": 3952,
-    "course": {
-      "id": 36899
-    },
-    "rating": 1,
-    "comment": "考核方式：\n              \n授课质量与给分：\n              \n点评人：\n              \n上课学期：",
-    "created_at": "2026/09/18 11:46",
-    "score": "B",
-    "_course_name": "思政实践",
-    "_course_teacher": "孙宇辰"
   }
 ]
