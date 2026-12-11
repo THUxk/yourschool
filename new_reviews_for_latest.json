@@ -1,14 +1,14 @@
 [
   {
-    "id": 4048,
+    "id": 4049,
     "course": {
-      "id": 6855
+      "id": 28543
     },
     "rating": 1,
     "comment": "考核方式：\n              \n授课质量与给分：\n              \n点评人：\n              \n上课学期：",
     "created_at": "2026/12/11 16:20",
     "score": null,
-    "_course_name": "微积分A(2)",
-    "_course_teacher": "林润亮"
+    "_course_name": "电路原理C",
+    "_course_teacher": "刘瑛岩"
   }
 ]
