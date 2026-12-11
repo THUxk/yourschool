@@ -1,5 +1,5 @@
 {
-  "count": 4,
+  "count": 5,
   "next": null,
   "previous": null,
   "results": [
@@ -29,6 +29,13 @@
       "rating": 1,
       "comment": "考核方式：\n              \n授课质量与给分：\n              \n点评人：\n              \n上课学期：",
       "created_at": "2026/12/11 18:12",
+      "score": null
+    },
+    {
+      "id": 4059,
+      "rating": 3,
+      "comment": "考核方式：\n              自主命题\n授课质量与给分：\n              还可以，一般般\n点评人：\n              miaomiao\n上课学期：26春",
+      "created_at": "2026/12/11 18:57",
       "score": null
     }
   ]
