@@ -1,12 +1,12 @@
 [
   {
-    "id": 4056,
+    "id": 4057,
     "course": {
       "id": 4613
     },
     "rating": 1,
-    "comment": "考核方式：\n              \n授课质量与给分石\n              \n点评人：\n              \n上课学期：",
-    "created_at": "2026/12/11 17:49",
+    "comment": "考核方式：\n              \n授课质量与给分：\n              \n点评人：\n              \n上课学期：",
+    "created_at": "2026/12/11 17:54",
     "score": null,
     "_course_name": "计算机程序设计基础",
     "_course_teacher": "郑莉"
