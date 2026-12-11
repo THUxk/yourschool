@@ -53,7 +53,10 @@ class CourseStats:
 @dataclass
 class PendingWrite:
     data: Any
-    indent: int
+    indent: int | None
+    ensure_ascii: bool = False
+    newline: str = "\n"
+    trailing_newline: bool = True
 
 
 def parse_datetime(value: str, *, label: str) -> datetime:
@@ -136,13 +139,17 @@ def add_write_if_changed(
         writes[path] = PendingWrite(data=updated, indent=indent)
 
 
-def json_bytes(data: Any, *, indent: int) -> bytes:
-    text = json.dumps(data, ensure_ascii=False, indent=indent, allow_nan=False)
-    return (text + "\n").encode("utf-8")
+def json_bytes(pending: PendingWrite) -> bytes:
+    text = json.dumps(
+        pending.data, ensure_ascii=pending.ensure_ascii, indent=pending.indent, allow_nan=False
+    )
+    if pending.trailing_newline:
+        text += "\n"
+    return text.replace("\n", pending.newline).encode("utf-8")
 
 
 def atomic_write_json(path: Path, pending: PendingWrite) -> None:
-    content = json_bytes(pending.data, indent=pending.indent)
+    content = json_bytes(pending)
     descriptor, temporary_name = tempfile.mkstemp(
         dir=path.parent, prefix=f".{path.name}.", suffix=".tmp"
     )

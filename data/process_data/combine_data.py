@@ -11,13 +11,17 @@ import normalize
 new_index = {}
 courses_new = {}
 teachers_new = {}
-new_course_id = 38094
 new_teacher_id = 7422
 # no_comment_courses = True
 
 
 with open("./data/full_index.json", 'r', encoding='utf-8') as f:
     origin_index = json.load(f)
+
+new_course_id = max(
+    (int(course["sqid"]) for course in origin_index["courses"].values()),
+    default=0,
+) + 1
 
 with open("./data/simple_index.json", 'r', encoding='utf-8') as f:
     teacher_index = json.load(f)["teachers"]
