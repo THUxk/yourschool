@@ -1,14 +1,14 @@
 [
   {
-    "id": 4028,
+    "id": 4029,
     "course": {
-      "id": 38773
+      "id": 13118
     },
     "rating": 5,
-    "comment": "好课，值得一上",
-    "created_at": "2026/12/11 13:52",
+    "comment": "内容撑不起三学分\n看在周老师上课份上给5分",
+    "created_at": "2026/12/11 13:54",
     "score": null,
-    "_course_name": "因果推断",
-    "_course_teacher": "邓婉璐"
+    "_course_name": "线性回归分析",
+    "_course_teacher": "周在莹"
   }
 ]
