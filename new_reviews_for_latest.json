@@ -1,14 +1,14 @@
 [
   {
-    "id": 4111,
+    "id": 4112,
     "course": {
-      "id": 32868
+      "id": 35239
     },
     "rating": 1,
-    "comment": "考核方式：\n              \n授课质量与给分：\n              \n点评人：\n              \n上课学期：",
-    "created_at": "2026/12/12 22:10",
+    "comment": "无需多言。\n\n点评人：Yuka.\n              \n上课学期：2026年秋",
+    "created_at": "2026/12/12 22:35",
     "score": null,
-    "_course_name": "可持续发展探究",
-    "_course_teacher": "胡洪营"
+    "_course_name": "系统思维与系统工程探究",
+    "_course_teacher": "王琛"
   }
 ]
