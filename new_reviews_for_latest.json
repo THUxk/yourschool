@@ -1,14 +1,14 @@
 [
   {
-    "id": 4104,
+    "id": 4105,
     "course": {
-      "id": 37380
+      "id": 35155
     },
-    "rating": 3,
-    "comment": "考核方式：见下\n              \n授课质量与给分：讲课还行。任务量中等。给分情况不明。\n              \n点评人：\n              \n上课学期：",
-    "created_at": "2026/12/12 11:29",
-    "score": "3.6",
-    "_course_name": "习近平新时代中国特色社会主义思想概论",
-    "_course_teacher": "封凯栋"
+    "rating": 5,
+    "comment": "考核方式：略，没啥任务\n              \n授课质量与给分：很好\n              \n点评人：仙症\n              \n上课学期：",
+    "created_at": "2026/12/12 12:07",
+    "score": null,
+    "_course_name": "大学生心理训练与潜能开发",
+    "_course_teacher": "尼格拉&middot;阿合买提江"
   }
 ]
