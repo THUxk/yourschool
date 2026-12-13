@@ -1,14 +1,14 @@
 [
   {
-    "id": 4112,
+    "id": 4113,
     "course": {
-      "id": 35239
+      "id": 33069
     },
-    "rating": 1,
-    "comment": "无需多言。\n\n点评人：Yuka.\n              \n上课学期：2026年秋",
-    "created_at": "2026/12/12 22:35",
-    "score": null,
-    "_course_name": "系统思维与系统工程探究",
-    "_course_teacher": "王琛"
+    "rating": 3,
+    "comment": "考核方式：期中+期末作业\n              \n授课质量与给分：还可以吧，看起来不是非常卷\n              \n点评人：\n              \n上课学期：2025秋",
+    "created_at": "2026/12/13 11:06",
+    "score": "4.0",
+    "_course_name": "音乐剧作品研读",
+    "_course_teacher": "罗薇"
   }
 ]
