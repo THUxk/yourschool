@@ -1,5 +1,5 @@
 {
-  "count": 3,
+  "count": 4,
   "next": null,
   "previous": null,
   "results": [
@@ -22,6 +22,13 @@
       "rating": 5,
       "comment": "考核方式：\n              \n授课质量与给分：非常好的课！难度适中而且能学到很多东西\n              \n点评人：\n              \n上课学期：26秋",
       "created_at": "2026/12/13 11:24",
+      "score": null
+    },
+    {
+      "id": 4117,
+      "rating": 5,
+      "comment": "考核方式：\n              \n授课质量与给分：\n              \n点评人：\n              \n上课学期：",
+      "created_at": "2026/12/13 11:27",
       "score": null
     }
   ]
