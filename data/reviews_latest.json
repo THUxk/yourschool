@@ -1,5 +1,17 @@
 [
   {
+    "id": 4131,
+    "course": {
+      "id": 2851
+    },
+    "rating": 1,
+    "comment": "考核方式：\n              \n授课质量与给分：想学懂复变函数的不建议听课，听这课不如自学\n              \n点评人：\n              \n上课学期：",
+    "created_at": "2026/12/13 22:35",
+    "score": null,
+    "_course_name": "复变函数引论",
+    "_course_teacher": "杨晓京"
+  },
+  {
     "id": 4130,
     "course": {
       "id": 38461
@@ -1186,17 +1198,5 @@
     "score": null,
     "_course_name": "思想道德与法治",
     "_course_teacher": "潘一坡"
-  },
-  {
-    "id": 4021,
-    "course": {
-      "id": 37117
-    },
-    "rating": 1,
-    "comment": "考核方式：等级制\n              \n授课质量与给分：事多 课杂 学到了0点东西（学会了上课摸鱼😄）较大概率是一坨。\n              \n点评人：能源导论爱好者\n              \n上课学期：2026-2027秋",
-    "created_at": "2026/12/11 12:28",
-    "score": null,
-    "_course_name": "能源导论",
-    "_course_teacher": "李政"
   }
 ]
