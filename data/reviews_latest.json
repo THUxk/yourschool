@@ -1,5 +1,17 @@
 [
   {
+    "id": 4132,
+    "course": {
+      "id": 2403
+    },
+    "rating": 3,
+    "comment": "考核方式：前人之述备矣\n              \n授课质量与给分：讲课扯东扯西，速度忽快忽慢，作业题时难时易。徐明星老师这个飘忽若神（）\n              选了这个课推荐自学，徐老师一般不点名不记考勤\n点评人：小溯\n              \n上课学期：2026-2027-1（秋季）",
+    "created_at": "2026/12/13 22:42",
+    "score": null,
+    "_course_name": "程序设计基础",
+    "_course_teacher": "徐明星"
+  },
+  {
     "id": 4131,
     "course": {
       "id": 2851
@@ -1186,17 +1198,5 @@
     "score": null,
     "_course_name": "线性代数",
     "_course_teacher": "刘余"
-  },
-  {
-    "id": 4022,
-    "course": {
-      "id": 35187
-    },
-    "rating": 5,
-    "comment": "考核方式：5\n              \n授课质量与给分：5\n              \n点评人：徐熠轩\n              \n上课学期：大一上",
-    "created_at": "2026/12/11 13:33",
-    "score": null,
-    "_course_name": "思想道德与法治",
-    "_course_teacher": "潘一坡"
   }
 ]
