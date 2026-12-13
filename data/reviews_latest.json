@@ -1,5 +1,17 @@
 [
   {
+    "id": 4139,
+    "course": {
+      "id": 38481
+    },
+    "rating": 5,
+    "comment": "考核方式：两次小班讨论和期末开卷考\n              \n授课质量与给分：水水，没有任何任务量\n              \n点评人：某穹宝\n              \n上课学期：26秋",
+    "created_at": "2026/12/13 23:28",
+    "score": null,
+    "_course_name": "大学生思想文化素养",
+    "_course_teacher": "戴木才"
+  },
+  {
     "id": 4138,
     "course": {
       "id": 2846
@@ -1186,17 +1198,5 @@
     "score": null,
     "_course_name": "数据结构与算法分析",
     "_course_teacher": "姜海"
-  },
-  {
-    "id": 4029,
-    "course": {
-      "id": 13118
-    },
-    "rating": 5,
-    "comment": "内容撑不起三学分\n看在周老师上课份上给5分",
-    "created_at": "2026/12/11 13:54",
-    "score": null,
-    "_course_name": "线性回归分析",
-    "_course_teacher": "周在莹"
   }
 ]
