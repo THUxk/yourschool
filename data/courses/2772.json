@@ -1,5 +1,5 @@
 {
-  "count": 8,
+  "count": 9,
   "next": null,
   "previous": null,
   "results": [
@@ -57,6 +57,13 @@
       "rating": 5,
       "comment": "考核方式：见上\n              \n授课质量与给分：前人之述备矣，艾神伟大无需多言。（可惜下学期不开课选不到他的高微2了）\n              \n点评人：w\n              \n上课学期：",
       "created_at": "2026/12/10 13:14",
+      "score": null
+    },
+    {
+      "id": 4127,
+      "rating": 5,
+      "comment": "考核方式：可覆盖的期中，交了就给满的作业\n              \n授课质量与给分：伟大无需多言\n              \n点评人：\n              \n上课学期：26 秋",
+      "created_at": "2026/12/13 18:49",
       "score": null
     }
   ]
