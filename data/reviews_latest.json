@@ -1,5 +1,17 @@
 [
   {
+    "id": 4146,
+    "course": {
+      "id": 6264
+    },
+    "rating": 5,
+    "comment": "考核方式：期中小论文（1000字），一次小组pre，期末大论文（2000字）\n              \n授课质量与给分：通识课所以讲得不会特别深入，但是给分好，基本上认真做了作业就能拿高分。\n              \n点评人：无\n              \n上课学期：2024春",
+    "created_at": "2026/12/14 12:15",
+    "score": "A- 4.0",
+    "_course_name": "中国古典诗歌研究与赏析",
+    "_course_teacher": "孙明君"
+  },
+  {
     "id": 4145,
     "course": {
       "id": 13125
@@ -1186,17 +1198,5 @@
     "score": null,
     "_course_name": "计算机程序设计基础(Python)",
     "_course_teacher": "乔林"
-  },
-  {
-    "id": 4036,
-    "course": {
-      "id": 7820
-    },
-    "rating": 5,
-    "comment": "考核方式：\n              \n授课质量与给分：夯爆了\n              \n点评人：\n              \n上课学期：",
-    "created_at": "2026/12/11 14:52",
-    "score": null,
-    "_course_name": "费曼物理学(1)",
-    "_course_teacher": "阮东"
   }
 ]
