@@ -1,14 +1,14 @@
 [
   {
-    "id": 4172,
+    "id": 4173,
     "course": {
-      "id": 1971
+      "id": 26136
     },
-    "rating": 1,
-    "comment": "考核方式：25小测 25期中 25期末 25论文\n上课学期：2026秋\n如果不是必修的话不会上",
-    "created_at": "2026/12/14 19:36",
-    "score": "估计要缓考",
-    "_course_name": "政治经济学原理",
-    "_course_teacher": "蔡继明"
+    "rating": 5,
+    "comment": "考核方式：前人之述备矣\n              \n授课质量与给分：夯\n              \n点评人：刘余\n              \n上课学期：所有学期",
+    "created_at": "2026/12/14 19:54",
+    "score": null,
+    "_course_name": "线性代数",
+    "_course_teacher": "刘余"
   }
 ]
