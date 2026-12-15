@@ -1,5 +1,17 @@
 [
   {
+    "id": 4180,
+    "course": {
+      "id": 2885
+    },
+    "rating": 1,
+    "comment": "考核方式：考试\n              \n授课质量与给分：讲课一般般，给分不好，不如同课程其他老师\n              \n点评人：Leu\n              \n上课学期：25秋",
+    "created_at": "2026/12/15 10:29",
+    "score": "3.3",
+    "_course_name": "大学物理B(2)",
+    "_course_teacher": "马万云"
+  },
+  {
     "id": 4179,
     "course": {
       "id": 2893
@@ -1186,17 +1198,5 @@
     "score": null,
     "_course_name": "马克思主义基本原理",
     "_course_teacher": "王峰明"
-  },
-  {
-    "id": 4080,
-    "course": {
-      "id": 3087
-    },
-    "rating": 1,
-    "comment": "此课程已经和“测量实习”课程合并，改名为：工程空间信息与3S原理；\n所学内容即为工地上测量手段和设备的使用，尤其全站仪。\n课堂较为无趣，老师基本念PPT。",
-    "created_at": "2026/12/11 10:18",
-    "score": "A",
-    "_course_name": "测量学",
-    "_course_teacher": "赵红蕊"
   }
 ]
