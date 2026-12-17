@@ -1,14 +1,14 @@
 [
   {
-    "id": 4195,
+    "id": 4196,
     "course": {
-      "id": 4710
+      "id": 37142
     },
-    "rating": 1,
-    "comment": "考核方式：\n              \n授课质量与给分：拉完了\n              \n点评人：\n              \n上课学期：",
-    "created_at": "2026/12/17 17:29",
+    "rating": 5,
+    "comment": "考核方式：平时+期中+期末\n              \n授课质量与给分：夯爆了，老师上课非常有意思、非常清晰，人也特别好，闭眼选。\n              \n点评人：\n              \n上课学期：26秋",
+    "created_at": "2026/12/17 19:28",
     "score": null,
-    "_course_name": "微积分A(2)",
-    "_course_teacher": "杨利军"
+    "_course_name": "微积分A(1)",
+    "_course_teacher": "李静爽"
   }
 ]
