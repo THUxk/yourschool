@@ -1,5 +1,17 @@
 [
   {
+    "id": 4196,
+    "course": {
+      "id": 37142
+    },
+    "rating": 5,
+    "comment": "考核方式：平时+期中+期末\n              \n授课质量与给分：夯爆了，老师上课非常有意思、非常清晰，人也特别好，闭眼选。\n              \n点评人：\n              \n上课学期：26秋",
+    "created_at": "2026/12/17 19:28",
+    "score": null,
+    "_course_name": "微积分A(1)",
+    "_course_teacher": "李静爽"
+  },
+  {
     "id": 4195,
     "course": {
       "id": 4710
@@ -1186,17 +1198,5 @@
     "score": null,
     "_course_name": "大学物理B(2)",
     "_course_teacher": "张留碗"
-  },
-  {
-    "id": 4096,
-    "course": {
-      "id": 29226
-    },
-    "rating": 4,
-    "comment": "考核方式：\n              \n授课质量与给分：摘自某内部攻略\n（24秋）统考，老师教学态度挺认真，人也挺nice的，对学生比较佛系，不查考勤，作业交了就给分。\n              \n点评人：\n              \n上课学期：",
-    "created_at": "2026/12/11 23:33",
-    "score": null,
-    "_course_name": "大学物理B(2)",
-    "_course_teacher": "于浦"
   }
 ]
