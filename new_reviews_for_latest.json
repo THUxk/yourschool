@@ -1,14 +1,14 @@
 [
   {
-    "id": 4211,
+    "id": 4212,
     "course": {
-      "id": 2868
+      "id": 27786
     },
     "rating": 5,
-    "comment": "考核方式：平时+期中+期末，期中可覆盖\n              \n授课质量与给分：yp姐姐讲课质量超级好！给分基本上是正常考试分数。总之无脑冲就完了\n              \n点评人：beta\n              \n上课学期：26秋",
-    "created_at": "2026/12/18 16:54",
-    "score": null,
-    "_course_name": "微积分A(1)",
-    "_course_teacher": "晏平"
+    "comment": "考核方式：听力+配音+话剧\n              \n授课质量与给分：夯爆了\n              \n点评人：\n              \n上课学期：24秋",
+    "created_at": "2026/12/18 17:42",
+    "score": "A",
+    "_course_name": "英语听说交流(B)",
+    "_course_teacher": "洪娜"
   }
 ]
