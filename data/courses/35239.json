@@ -1,5 +1,5 @@
 {
-  "count": 4,
+  "count": 5,
   "next": null,
   "previous": null,
   "results": [
@@ -29,6 +29,13 @@
       "rating": 1,
       "comment": "前人之述备矣\n明明是水课，却上成了硬课\n一上一个不吱声\n笃实人有福了",
       "created_at": "2026/12/19 16:43",
+      "score": null
+    },
+    {
+      "id": 4228,
+      "rating": 3,
+      "comment": "授课质量与给分：无论你愿不愿意，进了笃实就得吃这一坨\n              \n点评人：甩钢炮er\n              \n上课学期：2026年秋季学期",
+      "created_at": "2026/12/20 01:34",
       "score": null
     }
   ]
