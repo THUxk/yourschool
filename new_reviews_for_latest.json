@@ -1,14 +1,14 @@
 [
   {
-    "id": 4228,
+    "id": 4229,
     "course": {
-      "id": 35239
+      "id": 2855
     },
-    "rating": 3,
-    "comment": "授课质量与给分：无论你愿不愿意，进了笃实就得吃这一坨\n              \n点评人：甩钢炮er\n              \n上课学期：2026年秋季学期",
-    "created_at": "2026/12/20 01:34",
+    "rating": 4,
+    "comment": "考核方式：\n              \n授课质量与给分：老师人很好\n              \n点评人：l.l\n              \n上课学期：26秋",
+    "created_at": "2026/12/21 10:47",
     "score": null,
-    "_course_name": "系统思维与系统工程探究",
-    "_course_teacher": "王琛"
+    "_course_name": "概率论与数理统计",
+    "_course_teacher": "胡家信"
   }
 ]
