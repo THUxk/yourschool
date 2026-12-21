@@ -1,5 +1,17 @@
 [
   {
+    "id": 4231,
+    "course": {
+      "id": 34137
+    },
+    "rating": 3,
+    "comment": "考核方式：全大物统一\n              \n授课质量与给分：强制预习之人，想混的别来，我跑路了\n              \n点评人：ano2\n              \n上课学期：26 秋",
+    "created_at": "2026/12/21 14:29",
+    "score": "缓考跑路",
+    "_course_name": "大学物理(2)(英)",
+    "_course_teacher": "梁田"
+  },
+  {
     "id": 4230,
     "course": {
       "id": 38520
@@ -1186,17 +1198,5 @@
     "score": null,
     "_course_name": "程序设计基础",
     "_course_teacher": "徐明星"
-  },
-  {
-    "id": 4131,
-    "course": {
-      "id": 2851
-    },
-    "rating": 1,
-    "comment": "考核方式：\n              \n授课质量与给分：想学懂复变函数的不建议听课，听这课不如自学\n              \n点评人：\n              \n上课学期：",
-    "created_at": "2026/12/13 22:35",
-    "score": null,
-    "_course_name": "复变函数引论",
-    "_course_teacher": "杨晓京"
   }
 ]
