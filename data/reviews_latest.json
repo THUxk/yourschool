@@ -1,5 +1,17 @@
 [
   {
+    "id": 4235,
+    "course": {
+      "id": 26185
+    },
+    "rating": 5,
+    "comment": "考核方式：作业+期中小论文+期末大论文\n              \n授课质量与给分：相比英语读写来说更像库恩读书会\n每周读一章整一些小批注，疑似可 AI 直出？（没试过）\n论文也是和库恩这本书有关\n上课是地点签到，发言也比较随意老师不会特意记\n给分不赖，比较轻松\n              \n点评人：ano2\n              \n上课学期：",
+    "created_at": "2026/12/21 14:54",
+    "score": null,
+    "_course_name": "英语阅读写作(B)",
+    "_course_teacher": "周允程"
+  },
+  {
     "id": 4234,
     "course": {
       "id": 744
@@ -1186,17 +1198,5 @@
     "score": "希望能得4.0",
     "_course_name": "英语阅读写作(B)",
     "_course_teacher": "吴萍"
-  },
-  {
-    "id": 4135,
-    "course": {
-      "id": 443
-    },
-    "rating": 5,
-    "comment": "考核方式：小组pre\n        \n\n极好的",
-    "created_at": "2026/12/13 22:53",
-    "score": null,
-    "_course_name": "神奇的氧化物",
-    "_course_teacher": "沈洋"
   }
 ]
