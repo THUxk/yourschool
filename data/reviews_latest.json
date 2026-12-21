@@ -1,5 +1,17 @@
 [
   {
+    "id": 4238,
+    "course": {
+      "id": 2918
+    },
+    "rating": 1,
+    "comment": "考核方式：\n              \n授课质量与给分：纯扎啤老师 授课考试制度都是史\n              \n点评人：\n              \n上课学期：",
+    "created_at": "2026/12/21 19:37",
+    "score": null,
+    "_course_name": "现代生物学导论",
+    "_course_teacher": "闫永彬"
+  },
+  {
     "id": 4237,
     "course": {
       "id": 26136
@@ -1186,17 +1198,5 @@
     "score": null,
     "_course_name": "大学生思想文化素养",
     "_course_teacher": "戴木才"
-  },
-  {
-    "id": 4138,
-    "course": {
-      "id": 2846
-    },
-    "rating": 5,
-    "comment": "考核方式：玩小电扇！任务量是没有的，有也是极好玩的，一学分的课玩了半学期的好玩的！\n              \n授课质量与给分：必须给满，干货干到命，对想对ai入门的可以来玩玩，很有用\n              \n点评人：某穹宝\n              \n上课学期：26秋",
-    "created_at": "2026/12/13 23:27",
-    "score": null,
-    "_course_name": "大数据技术导论",
-    "_course_teacher": "王建民"
   }
 ]

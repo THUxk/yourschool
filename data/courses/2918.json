@@ -1,5 +1,5 @@
 {
-  "count": 13,
+  "count": 14,
   "next": null,
   "previous": null,
   "results": [
@@ -92,6 +92,13 @@
       "rating": 3,
       "comment": "考核方式：Yan  sir讲课还是很有趣的，就是信息密度比较低，作业有点抽象，跑路了跑路了\n              \n授课质量与给分：\n              \n点评人：向日葵\n              \n上课学期：",
       "created_at": "2026/09/15 14:57",
+      "score": null
+    },
+    {
+      "id": 4238,
+      "rating": 1,
+      "comment": "考核方式：\n              \n授课质量与给分：纯扎啤老师 授课考试制度都是史\n              \n点评人：\n              \n上课学期：",
+      "created_at": "2026/12/21 19:37",
       "score": null
     }
   ]
