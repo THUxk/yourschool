@@ -70,14 +70,14 @@
       "code": "2228",
       "name": "测量实习",
       "avg": 1,
-      "count": 5
+      "count": 6
     },
     {
       "id": 3087,
       "code": "3086",
       "name": "测量学",
-      "avg": 1.0,
-      "count": 1
+      "avg": 1,
+      "count": 2
     }
   ]
 }
