@@ -111,6 +111,76 @@ const Utils = {
       .replace(/'/g, "&#39;");
   },
 
+  // 转义文本中的全部 HTML 特殊字符（用于 Markdown 原始 HTML 与降级渲染）
+  escapeHtmlText(text) {
+    return String(text == null ? "" : text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  },
+
+  // 配置 Markdown：转义原始 HTML，并为链接补充安全属性
+  configureMarkdown() {
+    if (this.markdownConfigured) return;
+    if (typeof marked === "undefined" || typeof DOMPurify === "undefined") return;
+    marked.use({
+      gfm: true,
+      breaks: true,
+      renderer: {
+        html(token) {
+          return Utils.escapeHtmlText(token.text || "").replace(/\r\n|\r|\n/g, "<br>");
+        },
+        link(token) {
+          const text = this.parser.parseInline(token.tokens || []);
+          const href = Utils.escapeHtmlText(token.href || "");
+          const title = token.title
+            ? ` title="${Utils.escapeHtmlText(token.title)}"`
+            : "";
+          return `<a href="${href}"${title} target="_blank" rel="nofollow noopener noreferrer">${text}</a>`;
+        },
+        image(token) {
+          const alt = Utils.escapeHtmlText(token.text || "");
+          const src = Utils.escapeHtmlText(token.href || "");
+          const title = token.title
+            ? ` title="${Utils.escapeHtmlText(token.title)}"`
+            : "";
+          return `<img src="${src}" alt="${alt}"${title} loading="lazy">`;
+        },
+      },
+    });
+    this.markdownConfigured = true;
+  },
+
+  // 将点评文本按 Markdown 渲染；依赖缺失或解析失败时降级为安全纯文本
+  renderMarkdown(text) {
+    const raw = String(text == null ? "" : text);
+    if (!raw.trim()) return "";
+    if (typeof marked !== "undefined" && typeof DOMPurify !== "undefined") {
+      try {
+        this.configureMarkdown();
+        const html = marked.parse(raw, { async: false });
+        return DOMPurify.sanitize(html, {
+          ALLOWED_TAGS: [
+            "p", "br", "strong", "em", "del", "code", "pre", "blockquote",
+            "ul", "ol", "li", "a", "img", "hr",
+            "h1", "h2", "h3", "h4", "h5", "h6",
+            "table", "thead", "tbody", "tr", "th", "td",
+          ],
+          ALLOWED_ATTR: [
+            "href", "title", "target", "rel", "src", "alt", "loading",
+            "class", "align", "start",
+          ],
+          ALLOW_DATA_ATTR: false,
+        });
+      } catch (e) {
+        /* 依赖加载或渲染异常时降级为纯文本 */
+      }
+    }
+    return `<p>${this.escapeHtmlText(raw).replace(/\r\n|\r|\n/g, "<br>")}</p>`;
+  },
+
   // 课程详情使用短链接；元信息存本地，避免 URL 暴露长参数或重新下载全量索引
   courseLink(sqid, meta = {}) {
     const id = String(sqid ?? "");
@@ -486,7 +556,7 @@ const Renderer = {
       card.innerHTML = `
         <a href="${Utils.courseLink((item.course || {}).id, { name, teacher })}" class="review-course-link">${courseName}</a>
         <div class="review-rating-text">推荐指数：${item.rating}${item.score ? " 成绩：" + item.score : ""}</div>
-        <div class="review-comment">${item.comment || "无点评内容"}</div>
+        <div class="review-comment">${Utils.renderMarkdown(item.comment) || "无点评内容"}</div>
         <div class="review-meta"><span>${isLocal ? "本地" : "#" + item.id}</span><span>${timeStr}</span></div>
       `;
       frag.appendChild(card);
@@ -652,7 +722,7 @@ const Renderer = {
       const timeStr = item.modified_at || item.created_at || "";
       div.innerHTML = `
         <div class="review-rating-text">推荐指数：${item.rating}${item.score ? " 成绩：" + item.score : ""}</div>
-        <div class="review-comment" style="white-space:pre-line;">${item.comment || "无点评内容"}</div>
+        <div class="review-comment">${Utils.renderMarkdown(item.comment) || "无点评内容"}</div>
         <div class="review-meta"><span>${isLocal ? "本地" : "#" + item.id}</span><span>${timeStr}</span></div>
       `;
       frag.appendChild(div);
@@ -1916,6 +1986,19 @@ function initNewReviewPage() {
         dropdown.style.display = "none";
       }
     });
+  }
+
+  // Markdown 实时预览
+  const commentInput = Utils.$("review-comment");
+  const previewBlock = Utils.$("review-preview-block");
+  const previewEl = Utils.$("review-comment-preview");
+  if (commentInput && previewBlock && previewEl) {
+    const updatePreview = () => {
+      const value = commentInput.value.trim();
+      previewBlock.style.display = value ? "block" : "none";
+      previewEl.innerHTML = value ? Utils.renderMarkdown(value) : "";
+    };
+    commentInput.addEventListener("input", updatePreview);
   }
 
   // 表单提交

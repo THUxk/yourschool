@@ -290,9 +290,87 @@ a:hover { color: var(--primary-color); }
 .review-comment {
     color: var(--text-primary);
     font-size: 14px;
-    white-space: pre-line;
+    white-space: normal;
     line-height: 1.7;
     word-break: break-word;
+}
+.review-comment > :first-child { margin-top: 0; }
+.review-comment > :last-child { margin-bottom: 0; }
+.review-comment p { margin: 0 0 0.6em; }
+.review-comment ul,
+.review-comment ol { margin: 0.4em 0 0.6em; padding-left: 1.5em; }
+.review-comment li { margin: 0.15em 0; }
+.review-comment a {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+.review-comment code {
+    background: #f5f5f5;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 0.92em;
+}
+.review-comment pre {
+    background: #f6f8fa;
+    padding: 10px 12px;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin: 0.6em 0;
+    white-space: pre;
+}
+.review-comment pre code { background: transparent; padding: 0; }
+.review-comment blockquote {
+    margin: 0.6em 0;
+    padding: 4px 12px;
+    border-left: 3px solid #d9d9d9;
+    color: var(--text-secondary);
+}
+.review-comment hr {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 0.8em 0;
+}
+.review-comment h1,
+.review-comment h2,
+.review-comment h3,
+.review-comment h4,
+.review-comment h5,
+.review-comment h6 {
+    margin: 0.7em 0 0.35em;
+    font-size: 1.05em;
+    line-height: 1.4;
+}
+.review-comment table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 0.6em 0;
+}
+.review-comment th,
+.review-comment td {
+    border: 1px solid var(--border-color);
+    padding: 4px 8px;
+}
+.review-comment img { max-width: 100%; height: auto; }
+.markdown-hint {
+    margin-top: 8px;
+    color: var(--text-tertiary);
+    font-size: 13px;
+    line-height: 1.6;
+}
+.markdown-preview {
+    margin-top: 10px;
+    padding: 12px 16px;
+    border: 1px dashed var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--bg-white);
+}
+.markdown-preview-label {
+    margin-bottom: 6px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
 }
 .review-meta {
     margin-top: 8px;
