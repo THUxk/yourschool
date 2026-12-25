@@ -1,5 +1,5 @@
 {
-  "count": 23,
+  "count": 24,
   "next": null,
   "previous": null,
   "results": [
@@ -162,6 +162,13 @@
       "rating": 1,
       "comment": "考核方式：闭卷考试\n              \n授课质量与给分：真是拉完了\n              \n点评人：\n              \n上课学期：",
       "created_at": "2026/12/25 11:17",
+      "score": null
+    },
+    {
+      "id": 4267,
+      "rating": 1,
+      "comment": "没见过态度这么差劲的老师。念ppt都念不好，完全不是在教你如何学会，完全就是在自己的世界里面。避雷吧学弟学妹们，不知道他毁了多少学生的绩点",
+      "created_at": "2026/12/25 11:21",
       "score": null
     }
   ]
