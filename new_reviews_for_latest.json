@@ -1,14 +1,14 @@
 [
   {
-    "id": 4265,
+    "id": 4266,
     "course": {
-      "id": 1438
+      "id": 2861
     },
-    "rating": 5,
-    "comment": "考核方式：\n              \n授课质量与给分：\n              \n点评人：\n              \n上课学期：",
-    "created_at": "2026/12/25 11:05",
+    "rating": 1,
+    "comment": "考核方式：闭卷考试\n              \n授课质量与给分：真是拉完了\n              \n点评人：\n              \n上课学期：",
+    "created_at": "2026/12/25 11:17",
     "score": null,
-    "_course_name": "建筑与城市美学",
-    "_course_teacher": "王辉"
+    "_course_name": "微积分A(1)",
+    "_course_teacher": "姚家燕"
   }
 ]
