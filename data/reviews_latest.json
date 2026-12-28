@@ -1,5 +1,17 @@
 [
   {
+    "id": 4282,
+    "course": {
+      "id": 2937
+    },
+    "rating": 5,
+    "comment": "考核方式：开卷考试\n              \n授课质量与给分：授课逻辑清晰，条理分明，容易理解。\n老师风格是“一本正经”地搞抽象，反差感很有意思。\n讲课速度稍快，课下需要认真练习。              \n点评人：\n              \n上课学期：26秋",
+    "created_at": "2026/12/28 15:49",
+    "score": null,
+    "_course_name": "机械设计基础(1)",
+    "_course_teacher": "牟鹏"
+  },
+  {
     "id": 4281,
     "course": {
       "id": 26136
@@ -1186,17 +1198,5 @@
     "score": null,
     "_course_name": "心理支持实践：倾听、回应与觉察",
     "_course_teacher": "赵嘉路"
-  },
-  {
-    "id": 4182,
-    "course": {
-      "id": 37466
-    },
-    "rating": 5,
-    "comment": "考核方式：同上\n              \n授课质量与给分：老师很耐心，态度很好\n              \n点评人：\n              \n上课学期：",
-    "created_at": "2026/12/15 13:24",
-    "score": null,
-    "_course_name": "高等微积分(2)",
-    "_course_teacher": "李铁成"
   }
 ]
