@@ -1,5 +1,5 @@
 {
-  "count": 14,
+  "count": 15,
   "next": null,
   "previous": null,
   "results": [
@@ -99,6 +99,13 @@
       "rating": 1,
       "comment": "考核方式：\n              \n授课质量与给分：纯扎啤老师 授课考试制度都是史\n              \n点评人：\n              \n上课学期：",
       "created_at": "2026/12/21 19:37",
+      "score": null
+    },
+    {
+      "id": 4289,
+      "rating": 5,
+      "comment": "考核方式：小测，作业，期末\n              \n授课质量与给分：暂无\n              \n点评人：杀戮尖塔\n              \n上课学期：26-27秋",
+      "created_at": "2026/12/29 08:17",
       "score": null
     }
   ]
