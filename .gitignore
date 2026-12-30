@@ -1,0 +1,4 @@
+data/learn/
+__pycache__/
+*.pyc
+data/backups/
