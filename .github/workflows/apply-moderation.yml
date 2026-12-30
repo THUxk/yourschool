@@ -1,0 +1,73 @@
+name: Apply MCP review moderation and rebuild derived data
+
+on:
+  push:
+    branches: [data]
+    paths:
+      - 'moderation_*.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: merge-reviews-data-branch
+  cancel-in-progress: false
+
+jobs:
+  apply-moderation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout data branch
+        uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data-branch
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-workspace
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Apply moderation requests
+        id: apply
+        run: |
+          python main-workspace/.github/scripts/apply_moderation.py main-workspace data-branch | tee moderation.log
+          grep '^PROCESSED=' moderation.log >> "$GITHUB_ENV"
+
+      - name: Validate derived data
+        working-directory: ./main-workspace
+        run: python .github/scripts/validate_data.py ./data
+
+      - name: Push main branch changes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        working-directory: ./main-workspace
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          if git diff --quiet HEAD; then
+            echo "No changes on main"
+          else
+            git push origin HEAD:main
+          fi
+
+      - name: Archive processed moderation requests
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        working-directory: ./data-branch
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          python ../main-workspace/.github/scripts/archive_moderation.py "$PROCESSED"
+          if git diff --quiet HEAD; then
+            echo "Nothing to clean up on data branch"
+          else
+            git add -A -- moderation_*.json
+            git commit -m "chore(data): archive processed moderation [skip ci]"
+            git push origin HEAD:data
+          fi

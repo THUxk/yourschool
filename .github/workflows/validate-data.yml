@@ -1,0 +1,37 @@
+name: Validate course and teacher data consistency
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/full_index.json'
+      - 'data/simple_index.json'
+      - 'data/with_comment_index.json'
+      - 'data/teachers/*.json'
+      - 'data/courses/*.json'
+      - 'data/sqid_to_kch.json'
+      - 'data/kch_to_sqid.json'
+  pull_request:
+    paths:
+      - 'data/**'
+  workflow_dispatch:
+
+concurrency:
+  group: merge-reviews-data-branch
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Validate derived data
+        run: python .github/scripts/validate_data.py ./data
