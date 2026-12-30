@@ -80,6 +80,11 @@
 /thucourse/js/*
   Cache-Control: public, max-age=300, immutable
 
+/thucourse/assets/*.zip
+  Content-Type: application/zip
+  Content-Disposition: attachment; filename="thucourse-skill.zip"
+  Cache-Control: public, max-age=300, must-revalidate
+
 # ========== Data files — moderate cache ==========
 /data/*
   Cache-Control: public, max-age=300, must-revalidate

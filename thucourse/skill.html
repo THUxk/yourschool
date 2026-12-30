@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKILL - 把 THU 选课社区装进你的 AI 助手 | THU选课社区</title>
+    <meta name="description" content="THU 选课社区 Agent Skill：让 Claude Code、Codex、Gemini CLI、Cursor、WorkBuddy 等 AI 助手直接搜索课程、读取真实点评、对比老师与课程，并在你确认后提交点评。复制安装 Prompt 即可使用。">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://thubook.help/thucourse/skill.html">
+    <link rel="preload" href="/thucourse/css/style.css" as="style">
+    <link rel="stylesheet" href="/thucourse/css/style.css">
+</head>
+<body>
+    <div class="top-nav">
+        <div class="nav-wrap">
+            <a href="/thucourse/index.html" class="logo">THU选课社区</a>
+            <a href="/thucourse/index.html" class="nav-item">最新</a>
+            <a href="/thucourse/courses.html" class="nav-item">课程</a>
+            <a href="/thucourse/statistics.html" class="nav-item">数据统计</a>
+            <a href="/thucourse/skill.html" class="nav-item active">SKILL</a>
+            <a href="/thucourse/about.html" class="nav-item">关于</a>
+            <a href="/thucourse/search.html" class="search-btn-icon search-button" aria-label="搜索">
+                <svg viewBox="64 64 896 896" fill="currentColor"><path d="M909.6 854.5L649.9 594.8C690.2 542.7 712 479 712 412c0-80.2-31.3-155.4-87.9-212.1-56.6-56.7-132-87.9-212.1-87.9s-155.5 31.3-212.1 87.9C143.2 256.5 112 331.8 112 412c0 80.1 31.3 155.5 87.9 212.1C256.5 680.8 331.8 712 412 712c67 0 130.6-21.8 182.7-62l259.7 259.6a8.2 8.2 0 0011.6 0l43.6-43.5a8.2 8.2 0 000-11.6zM570.4 570.4C528 612.7 471.8 636 412 636s-116-23.3-158.4-65.6C211.3 528 188 471.8 188 412s23.3-116.1 65.6-158.4C296 211.3 352.2 188 412 188s116.1 23.2 158.4 65.6S636 352.2 636 412s-23.3 116.1-65.6 158.4z"/></svg>
+            </a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="search-page-nav">
+            <button class="search-back-btn" onclick="history.back()">&#10094;</button>
+            <h1 class="search-page-title">SKILL</h1>
+        </div>
+
+        <div class="info-card" style="padding:24px;line-height:1.8;">
+            <h3 style="font-size:18px;margin-bottom:10px;">把 THU 选课社区装进你的 AI 助手</h3>
+            <p style="margin-bottom:12px;color:var(--text-secondary);">THU 选课社区 Agent Skill 让 Claude Code、Codex、Gemini CLI、Cursor、WorkBuddy 等 AI 助手直接查询真实课程点评、对比老师与课程、了解考核与给分，并在你明确确认后提交点评。技能直接调用社区网站的 <code style="padding:1px 5px;border-radius:4px;background:#f5effc;color:var(--primary-color);font-family:Consolas,monospace;font-size:12.5px;">main.js</code>，搜索与提交逻辑与网页保持一致。</p>
+
+            <h4 style="font-size:15px;margin:14px 0 6px;">主要能力</h4>
+            <ul style="color:var(--text-secondary);padding-left:20px;margin-bottom:12px;">
+                <li>按课程名或教师名搜索，查看课程点评、教师开课与评分、最新点评与多课对比；</li>
+                <li>直接调用网站 <code style="padding:1px 5px;border-radius:4px;background:#f5effc;color:var(--primary-color);font-family:Consolas,monospace;font-size:12.5px;">main.js</code>，不另写搜索算法与提交协议，随网站更新自动保持一致；</li>
+                <li>标准 SKILL.md + 零依赖 Node 脚本，跨 Agent 通用，仅需 Node.js 18+ 与联网，无需登录、Cookie 或 API Key；</li>
+                <li>只说真实点评数据；提交点评默认给出预填链接由你本人发布，只有你明确确认后才会代为提交。</li>
+            </ul>
+        </div>
+
+        <div class="info-card" id="install" style="padding:24px;line-height:1.8;">
+            <h3 style="font-size:18px;margin-bottom:10px;">一键安装 Prompt</h3>
+            <p style="margin-bottom:12px;color:var(--text-secondary);">复制下面这段 Prompt 发给你的 AI 助手，它会自动下载、解压并自检技能（需要本机已安装 Node.js 18+）：</p>
+            <div class="prompt-box">
+<pre id="install-prompt">请帮我安装 THU 选课社区（thucourse）Agent Skill：
+1. 下载技能包：https://thubook.help/thucourse/assets/thucourse-skill.zip
+2. 解压到你的 skills 目录，保持目录名为 thucourse（例如 ~/.claude/skills/thucourse、~/.codex/skills/thucourse、~/.gemini/skills/thucourse 或项目级 .claude/skills/thucourse；不确定时先查看你的 skills 目录位置）。
+3. 确认目录内包含 SKILL.md、README.md、package.json、scripts/site.js。
+4. 在 thucourse 目录运行 `node scripts/site.js stats` 自检（需要 Node.js 18+）；看到课程总数即安装成功。
+5. 安装完成后请告诉我，并在之后回答选课相关问题时使用这个技能。</pre>
+                <button class="copy-btn" type="button" data-copy-target="install-prompt">复制 Prompt</button>
+            </div>
+            <p style="margin:0;color:var(--text-tertiary);font-size:13px;">技能只依赖 Node.js 18+ 与联网访问 <code style="padding:1px 5px;border-radius:4px;background:#f5effc;color:var(--primary-color);font-family:Consolas,monospace;font-size:12.5px;">thubook.help</code>，不需要登录、Cookie 或 API Key，也不依赖特定 Agent 的专有工具。</p>
+        </div>
+
+        <div class="info-card" style="padding:24px;line-height:1.8;">
+            <h3 style="font-size:18px;margin-bottom:10px;">使用示例</h3>
+            <pre class="code-block"># 搜索课程（--reviewed 只看有点评的课）
+node scripts/site.js search -k "线性代数" --reviewed -n 10
+
+# 查看某门课的全部点评（--digest 只提炼四段式要点）
+node scripts/site.js course --sqid 25437 -n 20 --digest
+
+# 查看某位老师的开课与评分
+node scripts/site.js teacher --name "曾惠慧"
+
+# 最新点评 / 对比多门课程 / 站点数据总览
+node scripts/site.js latest -n 10
+node scripts/site.js compare --sqids 25437,16251
+node scripts/site.js stats</pre>
+            <p style="margin:0;color:var(--text-tertiary);font-size:13px;">提交点评需先由你确认最终内容：技能默认给出预填链接由你本人提交；只有你明确要求代提交时，才会调用 <code style="padding:1px 5px;border-radius:4px;background:#f5effc;color:var(--primary-color);font-family:Consolas,monospace;font-size:12.5px;">submit</code> 并要求带确认口令 <code style="padding:1px 5px;border-radius:4px;background:#f5effc;color:var(--primary-color);font-family:Consolas,monospace;font-size:12.5px;">--confirm "我已确认提交这条公开点评"</code>，不会擅自发布。</p>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-links">
+            <a href="/thucourse/skill.html">SKILL</a>
+            <a href="/thucourse/about.html">关于</a>
+            <a href="/thucourse/faq.html">常见问题</a>
+        </div>
+        <div class="footer-contact">遇到问题可联系管理：<a href="mailto:helper@thubook.help">helper@thubook.help</a></div>
+        <div>&copy;2026 THU选课社区</div>
+    </footer>
+
+    <script>
+        document.addEventListener("click", function (e) {
+            var btn = e.target.closest(".copy-btn");
+            if (!btn) return;
+            var target = document.getElementById(btn.getAttribute("data-copy-target"));
+            var text = target ? target.textContent : "";
+            var done = function () {
+                var old = btn.textContent;
+                btn.textContent = "已复制";
+                btn.classList.add("copied");
+                setTimeout(function () {
+                    btn.textContent = old;
+                    btn.classList.remove("copied");
+                }, 1500);
+            };
+            var fallback = function () {
+                var ta = document.createElement("textarea");
+                ta.value = text;
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand("copy"); done(); } catch (err) {}
+                document.body.removeChild(ta);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(fallback);
+            } else {
+                fallback();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -964,6 +964,54 @@ a:hover { color: var(--primary-color); }
 .trend-legend-dot.bar { background: #91c4f2; }
 .trend-legend-dot.line { background: #52c41a; }
 
+/* ========== Skill Page Prompt ========== */
+.prompt-box {
+    position: relative;
+    background: #fafafa;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    margin-bottom: 12px;
+}
+.prompt-box pre {
+    margin: 0;
+    padding: 16px 92px 16px 18px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--text-primary);
+}
+.copy-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    height: 28px;
+    padding: 0 12px;
+    border: 1px solid #d9c2f0;
+    border-radius: var(--radius-sm);
+    background: #fff;
+    color: var(--primary-color);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.copy-btn:hover { background: #f5effc; }
+.copy-btn.copied { background: var(--primary-color); border-color: var(--primary-color); color: #fff; }
+.code-block {
+    margin: 0 0 12px;
+    padding: 14px 16px;
+    background: #fafafa;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-primary);
+    white-space: pre;
+}
+
 /* ========== Responsive ========== */
 @media (max-width: 900px) {
     .courses-layout { flex-direction: column; }
@@ -975,6 +1023,14 @@ a:hover { color: var(--primary-color); }
     .container { padding: 16px; }
 }
 @media (max-width: 576px) {
+    .nav-wrap {
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    .nav-wrap::-webkit-scrollbar { display: none; }
+    .logo,
+    .nav-item,
+    .search-btn-icon { flex-shrink: 0; }
     .logo {
         font-size: 14px !important;
         padding-right: 8px !important;
@@ -994,4 +1050,6 @@ a:hover { color: var(--primary-color); }
     .page-head { flex-direction: column; gap: 10px; align-items: flex-start; }
     .review-filters { flex-direction: column; align-items: stretch; }
     .detail-head { flex-direction: column; gap: 10px; align-items: flex-start; }
+    .prompt-box pre { padding: 14px 14px 52px; }
+    .copy-btn { top: auto; bottom: 10px; right: 10px; }
 }
