@@ -1,1 +1,27 @@
-{"tid": "7827", "name": "\u7a0b\u51ef\u7433", "related_courses": [{"id": 36108, "code": "36107", "name": "\u5927\u5b66\u751f\u6210\u957f\u56e2\u4f53\u8bad\u7ec3", "avg": 0.0, "count": 0}, {"id": 37355, "code": "37354", "name": "\u5e78\u798f\u5fc3\u7406\u56e2\u4f53\u8bad\u7ec3", "avg": 0.0, "count": 0}, {"id": 36213, "code": "36212", "name": "\u5927\u5b66\u751f\u5fc3\u7406\u8bad\u7ec3\u4e0e\u6f5c\u80fd\u5f00\u53d1", "avg": 5, "count": 1}]}
+{
+    "tid": "7827",
+    "name": "程凯琳",
+    "related_courses": [
+        {
+            "id": 36108,
+            "code": "36107",
+            "name": "大学生成长团体训练",
+            "avg": 0.0,
+            "count": 0
+        },
+        {
+            "id": 37355,
+            "code": "37354",
+            "name": "幸福心理团体训练",
+            "avg": 0.0,
+            "count": 0
+        },
+        {
+            "id": 36213,
+            "code": "36212",
+            "name": "大学生心理训练与潜能开发",
+            "avg": 5,
+            "count": 1
+        }
+    ]
+}

@@ -4,7 +4,7 @@
     python backfill_teacher_jsh.py [raw_json] [--apply]
 
 默认读取 ./data/learn/courses_2026-2027-1.json（{"object": {"aaData": [...]}}）。
-每条记录取 teacher_jsh（兼容旧字段 jsh），按规范化教师名聚合：
+网络学堂原始记录的工号字段是 jsh（兼容 teacher_jsh），按规范化教师名聚合：
   - 一个姓名只对应一个工号：可安全回填到 simple_index["teacher_jsh"] 与 teachers/{tid}.json["jsh"]
   - 一个姓名对应多个工号（同名不同人）：只报告冲突，不自动拆分，避免误合并或误拆分
 不带 --apply 时只做校验与报告，不修改任何文件。
@@ -101,8 +101,17 @@ def main(argv):
         for name, jsh in missing_teacher[:20]:
             print(f"  {name}: {jsh}")
 
+    report_path = os.path.join(os.path.dirname(__file__), "teacher_jsh_conflicts.json")
+    write_json(report_path, {
+        "source": raw_path,
+        "unique_count": len(unique),
+        "conflicts": [{"teacher": name, "jshs": jshs} for name, jshs in conflicts],
+        "missing_teacher": [{"teacher": name, "jsh": jsh} for name, jsh in missing_teacher],
+    }, indent=2)
+    print(f"冲突清单已写入 {report_path}")
+
     if not apply:
-        print("\n[dry-run] 未修改任何文件；加 --apply 执行回填。")
+        print("\n[dry-run] 未修改索引；加 --apply 执行回填。")
         return 0
 
     changed = 0

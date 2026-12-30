@@ -1,13 +1,13 @@
 {
-  "tid": "8051",
-  "name": "张强锋",
-  "related_courses": [
-    {
-      "id": 37191,
-      "code": "37190",
-      "name": "人工智能与生命科学",
-      "avg": 4,
-      "count": 1
-    }
-  ]
+    "tid": "8051",
+    "name": "张强锋",
+    "related_courses": [
+        {
+            "id": 37191,
+            "code": "37190",
+            "name": "人工智能与生命科学",
+            "avg": 4,
+            "count": 1
+        }
+    ]
 }

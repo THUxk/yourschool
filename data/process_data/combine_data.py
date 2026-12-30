@@ -72,7 +72,7 @@ def combine_data(item: dict):
     # kch = item['kch']
     raw_teacher_name = normalize.jsm(item['jsmc']) # 教师姓名
     teacher_key = normalize.teacher_key(raw_teacher_name)
-    # 网络学堂原始数据的教师工号字段为 teacher_jsh，兼容旧字段 jsh
+    # 网络学堂原始数据的教师工号字段为 jsh，兼容 teacher_jsh
     jsh = str(item.get('teacher_jsh') or item.get('jsh') or '').strip() # 教师工号
 
     teacher_name, tid = raw_teacher_name, None

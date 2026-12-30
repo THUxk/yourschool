@@ -1,20 +1,20 @@
 {
-  "tid": "7524",
-  "name": "KEDAR SHRIKRISHNA KOLEKAR",
-  "related_courses": [
-    {
-      "id": 38196,
-      "code": "",
-      "name": "理论力学",
-      "avg": 0.0,
-      "count": 0
-    },
-    {
-      "id": 39591,
-      "code": "",
-      "name": "物理-2",
-      "avg": 0.0,
-      "count": 0
-    }
-  ]
+    "tid": "7524",
+    "name": "KEDAR SHRIKRISHNA KOLEKAR",
+    "related_courses": [
+        {
+            "id": 38196,
+            "code": "",
+            "name": "理论力学",
+            "avg": 0.0,
+            "count": 0
+        },
+        {
+            "id": 39591,
+            "code": "",
+            "name": "物理-2",
+            "avg": 0.0,
+            "count": 0
+        }
+    ]
 }

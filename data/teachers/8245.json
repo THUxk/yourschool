@@ -1,20 +1,20 @@
 {
-  "tid": "8245",
-  "name": "王雪东",
-  "related_courses": [
-    {
-      "id": 37879,
-      "code": "37878",
-      "name": "口腔医学",
-      "avg": 0.0,
-      "count": 0
-    },
-    {
-      "id": 39382,
-      "code": "",
-      "name": "从齿健康&mdash;&mdash;口腔医学与全身稳态的科学通识",
-      "avg": 0.0,
-      "count": 0
-    }
-  ]
+    "tid": "8245",
+    "name": "王雪东",
+    "related_courses": [
+        {
+            "id": 37879,
+            "code": "37878",
+            "name": "口腔医学",
+            "avg": 0.0,
+            "count": 0
+        },
+        {
+            "id": 39382,
+            "code": "",
+            "name": "从齿健康&mdash;&mdash;口腔医学与全身稳态的科学通识",
+            "avg": 0.0,
+            "count": 0
+        }
+    ]
 }

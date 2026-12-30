@@ -1,1 +1,20 @@
-{"tid": "7134", "name": "\u5468\u535a\u8fbe", "related_courses": [{"id": 32262, "code": "32424", "name": "\u707e\u96be\u533b\u5b66\u4e0e\u6025\u6551\u77e5\u8bc6", "avg": 5.0, "count": 1}, {"id": 39827, "code": "", "name": "\u4eba\u5de5\u667a\u80fd\u9a71\u52a8\u7684\u533b\u7597\u670d\u52a1\u7cfb\u7edf\u8fd0\u4f5c\u91cd\u6784", "avg": 0.0, "count": 0}]}
+{
+    "tid": "7134",
+    "name": "周博达",
+    "related_courses": [
+        {
+            "id": 32262,
+            "code": "32424",
+            "name": "灾难医学与急救知识",
+            "avg": 5.0,
+            "count": 1
+        },
+        {
+            "id": 39827,
+            "code": "",
+            "name": "人工智能驱动的医疗服务系统运作重构",
+            "avg": 0.0,
+            "count": 0
+        }
+    ]
+}
