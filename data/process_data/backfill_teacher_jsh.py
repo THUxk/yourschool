@@ -42,7 +42,7 @@ def main(argv):
     raw_path = args[0] if args else DEFAULT_RAW
     if not os.path.exists(raw_path):
         print(f"未找到原始课程文件：{raw_path}")
-        print("请先把网络学堂拉取的原始 JSON 放到该路径后重试（只读校验，不会自动下载）。")
+        print("请先配置 Cookie 并运行 python data/process_data/fetch_learn.py 一键拉取。")
         return 2
 
     raw = load_json(raw_path)
