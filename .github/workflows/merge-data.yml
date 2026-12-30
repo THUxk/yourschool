@@ -316,6 +316,10 @@ jobs:
             echo "No new reviews, manifest unchanged."
           fi
 
+      - name: Validate derived data
+        working-directory: ./main-workspace
+        run: python .github/scripts/validate_data.py ./data
+
       - name: Commit changes to main branch
         working-directory: ./main-workspace
         run: |

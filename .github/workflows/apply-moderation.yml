@@ -36,8 +36,12 @@ jobs:
       - name: Apply moderation requests
         id: apply
         run: |
-          python data-branch/.github/scripts/apply_moderation.py main-workspace data-branch | tee moderation.log
+          python main-workspace/.github/scripts/apply_moderation.py main-workspace data-branch | tee moderation.log
           grep '^PROCESSED=' moderation.log >> "$GITHUB_ENV"
+
+      - name: Validate derived data
+        working-directory: ./main-workspace
+        run: python .github/scripts/validate_data.py ./data
 
       - name: Push main branch changes
         env:
@@ -59,7 +63,7 @@ jobs:
         run: |
           git config user.name "GitHub Actions"
           git config user.email "actions@github.com"
-          python ../data-branch/.github/scripts/archive_moderation.py "$PROCESSED"
+          python ../main-workspace/.github/scripts/archive_moderation.py "$PROCESSED"
           if git diff --quiet HEAD; then
             echo "Nothing to clean up on data branch"
           else
