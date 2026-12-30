@@ -967,8 +967,9 @@ a:hover { color: var(--primary-color); }
 /* ========== Skill Page Prompt ========== */
 .prompt-box {
     position: relative;
-    background: #fafafa;
+    background: #f6f8fa;
     border: 1px solid var(--border-color);
+    border-left: 3px solid var(--primary-color);
     border-radius: var(--radius-md);
     margin-bottom: 12px;
 }
@@ -1001,8 +1002,9 @@ a:hover { color: var(--primary-color); }
 .code-block {
     margin: 0 0 12px;
     padding: 14px 16px;
-    background: #fafafa;
+    background: #f6f8fa;
     border: 1px solid var(--border-color);
+    border-left: 3px solid var(--primary-color);
     border-radius: var(--radius-md);
     overflow-x: auto;
     font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;

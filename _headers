@@ -75,7 +75,7 @@
 
 # ========== Thucourse static assets ==========
 /thucourse/css/*
-  Cache-Control: public, max-age=300, immutable
+  Cache-Control: public, max-age=300, must-revalidate
 
 /thucourse/js/*
   Cache-Control: public, max-age=300, immutable
