@@ -1,5 +1,5 @@
 {
-  "count": 2,
+  "count": 3,
   "next": null,
   "previous": null,
   "results": [
@@ -15,6 +15,13 @@
       "rating": 1,
       "comment": "纯傻逼",
       "created_at": "2026/10/21 15:38",
+      "score": null
+    },
+    {
+      "id": 4304,
+      "rating": 2,
+      "comment": "考核方式：\n              \n授课质量与给分：（男人叹气声）\n这门课理论上说没有特别难，但上课体验确实一言难尽。每堂课的完整版PPT只有在上完课后才上传网络学堂，雨课堂的神秘bug不显示PPT，老师的讲课节奏很容易让人走神（当然也可能是我个人问题）。如果以上三条中任意一条可以改进，体验将会be much better\n发自我的手机，爱来自Dr. Lei Zhao\n              \n点评人：苏珩\n              \n上课学期：",
+      "created_at": "2026/12/30 19:45",
       "score": null
     }
   ]
