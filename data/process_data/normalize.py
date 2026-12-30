@@ -2,11 +2,18 @@
 规范化课程、教师名称
 '''
 
+import html
 import re
+import unicodedata
 
 def parens(s: str) -> str:
     """将全角括号统一转换为半角括号"""
     return s.replace('（', '(').replace('）', ')')
+
+def teacher_key(s: str) -> str:
+    """用于匹配的教师名 key：解码 HTML 实体、去空白、NFC、忽略大小写"""
+    s = unicodedata.normalize('NFC', html.unescape(s or ''))
+    return re.sub(r'\s+', '', s).casefold()
 
 def strip_all_whitespace(s: str) -> str:
     """去除字符串中所有空白字符（空格、制表符、换行等）"""

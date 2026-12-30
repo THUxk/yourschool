@@ -1,20 +1,20 @@
 {
-    "tid": "7486",
-    "name": "FUNAKI TADAHISA",
-    "related_courses": [
-        {
-            "id": 38158,
-            "code": "",
-            "name": "随机分析理论简介",
-            "avg": 0.0,
-            "count": 0
-        },
-        {
-            "id": 39922,
-            "code": "",
-            "name": "概率论(3)",
-            "avg": 0.0,
-            "count": 0
-        }
-    ]
+  "tid": "7486",
+  "name": "FUNAKI TADAHISA",
+  "related_courses": [
+    {
+      "id": 38158,
+      "code": "",
+      "name": "随机分析理论简介",
+      "avg": 0.0,
+      "count": 0
+    },
+    {
+      "id": 39922,
+      "code": "",
+      "name": "概率论(3)",
+      "avg": 0.0,
+      "count": 0
+    }
+  ]
 }

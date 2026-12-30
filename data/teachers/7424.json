@@ -3,16 +3,16 @@
   "name": "ZHANG YAOU",
   "related_courses": [
     {
-      "id": 38096,
-      "code": "",
-      "name": "分子细胞生物学进展",
+      "id": 38095,
+      "code": "38094",
+      "name": "医学科学研究",
       "avg": 0.0,
       "count": 0
     },
     {
-      "id": 38095,
-      "code": "38094",
-      "name": "医学科学研究",
+      "id": 38096,
+      "code": "",
+      "name": "分子细胞生物学进展",
       "avg": 0.0,
       "count": 0
     },
