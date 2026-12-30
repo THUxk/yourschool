@@ -7,7 +7,6 @@
   4. with_comment_index 与 full_index 的课程元信息一致
   5. teachers/*.json 的关联课程与 full_index / 点评文件统计一致
   6. sqid_to_kch / kch_to_sqid 互逆一致
-  7. 若存在 teacher_jsh，其 tid 有效且与教师文件 jsh 一致
 
 用法：python validate_data.py [data_dir]
 """
@@ -145,15 +144,7 @@ def main():
     if isinstance(manifest, dict) and manifest.get("total_courses") != len(full_courses):
         errors.append(f"manifest.total_courses={manifest.get('total_courses')} 与 full_index 课程数 {len(full_courses)} 不一致")
 
-    # 5. teacher_jsh（若存在）
-    for jsh, tid in simple.get("teacher_jsh", {}).items():
-        tid = int(tid)
-        if tid not in files:
-            errors.append(f"teacher_jsh {jsh} 指向不存在的教师 {tid}")
-        elif str(files[tid].get("jsh", "") or "").strip() not in ("", str(jsh)):
-            errors.append(f"teacher_jsh {jsh} 与教师文件 {tid}.json 的 jsh 冲突")
-
-    print(f"课程: {len(full_courses)}；教师: {len(files)}；teacher_jsh: {len(simple.get('teacher_jsh', {}))}")
+    print(f"课程: {len(full_courses)}；教师: {len(files)}")
     if errors:
         print(f"发现 {len(errors)} 处不一致：")
         for error in errors[:50]:

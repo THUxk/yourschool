@@ -77,12 +77,11 @@ def main():
     reviewed = {int(f[:-5]) for f in os.listdir(COURSES_DIR) if f.endswith(".json")}
     reviewed |= {d["sqid"] for d in wci.values()}
 
-    # 有 jsh（教师工号）时以工号作为身份，否则退回规范化姓名；避免把同名不同人合并
+    # 以规范化姓名作为教师身份
     def tid_identity(tid, fallback_name=""):
         d = files.get(str(tid))
         name = d["name"] if d else fallback_name
-        jsh = str(d.get("jsh", "") or "").strip() if d else ""
-        return f"jsh:{jsh}" if jsh else f"name:{teacher_key(name)}"
+        return f"name:{teacher_key(name)}"
 
     fi_tids = collections.defaultdict(set)
     for d in fi.values():
@@ -187,11 +186,6 @@ def main():
             "name": cname,
             "related_courses": related,
         }
-        for tid in tids:
-            jsh = str(files[tid].get("jsh", "") or "").strip()
-            if jsh:
-                teacher_updates[c]["jsh"] = jsh
-                break
 
     used_tids = {str(d["tid"]) for d in newfi.values()}
     orphan_tids = sorted([t for t in files if t not in used_tids], key=int)
@@ -213,7 +207,7 @@ def main():
     print(f"orphan teacher files: {len(orphan_tids)} "
           f"({len(orphan_with_courses)} still contain courses)")
     print(f"simple_index: teachers {len(name_to_tid)}, courses {len(newfi)} "
-          f"(same-name different-jsh teachers: {name_collisions})")
+          f"(name collisions: {name_collisions})")
     print(f"with_comment_index entries affected: "
           f"{sum(1 for d in wci.values() if d['tid'] != canon_by_group.get(tid_identity(d['tid'], d['jsm']), d['tid']))}")
 
@@ -232,36 +226,6 @@ def main():
         name: tid for name, tid in sorted(name_to_tid.items(), key=lambda kv: kv[1])
     }
     si["courses"] = {key: info["sqid"] for key, info in newfi.items()}
-
-    # 同步 teacher_jsh 映射到 canonical tid，移除指向已删除文件的条目
-    teacher_jsh_map = {
-        str(k): int(v) for k, v in si.get("teacher_jsh", {}).items()
-    }
-    for tid, d in files.items():
-        jsh = str(d.get("jsh", "") or "").strip()
-        if jsh:
-            teacher_jsh_map[jsh] = int(tid)
-    orphan_to_canon = {}
-    for g, tids in groups.items():
-        c = canon_by_group.get(g)
-        if c is not None:
-            for t in tids:
-                orphan_to_canon[t] = c
-    new_teacher_jsh = {}
-    for jsh, tid in teacher_jsh_map.items():
-        t = str(tid)
-        if t not in used_tids:
-            if t in orphan_to_canon:
-                t = str(orphan_to_canon[t])
-            else:
-                continue
-        new_teacher_jsh[jsh] = int(t)
-    if new_teacher_jsh:
-        si["teacher_jsh"] = {
-            jsh: tid for jsh, tid in sorted(new_teacher_jsh.items(), key=lambda kv: (kv[1], kv[0]))
-        }
-    else:
-        si.pop("teacher_jsh", None)
 
     write_json(SIMPLE_INDEX, si, indent=4)
 

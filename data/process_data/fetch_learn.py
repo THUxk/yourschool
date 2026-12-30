@@ -102,7 +102,6 @@ if __name__ == "__main__":
     with open(tmp_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=4)
     os.replace(tmp_path, out_path)
-    with_jsh = sum(1 for item in rows if isinstance(item, dict) and (item.get("jsh") or item.get("teacher_jsh")))
     print(f"Cookie 来源: {COOKIE_SOURCE}")
-    print(f"已保存 {out_path}：{len(rows)} 条记录，含 teacher_jsh 的 {with_jsh} 条")
+    print(f"已保存 {out_path}：{len(rows)} 条记录")
     print("样本字段:", ", ".join(sorted(rows[0].keys())) if isinstance(rows[0], dict) else "(非对象)")

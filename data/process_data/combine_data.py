@@ -26,11 +26,6 @@ with open("./data/simple_index.json", 'r', encoding='utf-8') as f:
     simple_index = json.load(f)
 teacher_index = simple_index["teachers"]
 
-# jsh（教师工号）-> tid / tid -> jsh / tid -> 姓名，用于区分同名不同人
-teacher_jsh_map = {
-    str(k): int(v) for k, v in simple_index.get("teacher_jsh", {}).items()
-}
-tid_to_jsh = {str(tid): jsh for jsh, tid in teacher_jsh_map.items()}
 tid_to_name = {int(tid): name for name, tid in teacher_index.items()}
 
 # 教师名 -> (规范显示名, tid) 的模糊匹配表，避免空格/大小写/HTML 实体差异导致重复建教师
@@ -47,7 +42,6 @@ existing_course_keys = {
 
 # 新教师 tid 从现有最大 tid 之后分配，避免覆盖已有 teacher 文件
 existing_tids = [int(v) for v in teacher_index.values()]
-existing_tids += [int(v) for v in teacher_jsh_map.values()]
 existing_tids += [
     int(fn[:-5])
     for fn in os.listdir("./data/teachers")
@@ -72,25 +66,10 @@ def combine_data(item: dict):
     # kch = item['kch']
     raw_teacher_name = normalize.jsm(item['jsmc']) # 教师姓名
     teacher_key = normalize.teacher_key(raw_teacher_name)
-    # 网络学堂原始数据的教师工号字段为 jsh，兼容 teacher_jsh
-    jsh = str(item.get('teacher_jsh') or item.get('jsh') or '').strip() # 教师工号
 
     teacher_name, tid = raw_teacher_name, None
-    if jsh and jsh in teacher_jsh_map:
-        # 工号已登记：直接对应到教师
-        tid = teacher_jsh_map[jsh]
-        teacher_name = tid_to_name.get(tid, raw_teacher_name)
-    elif teacher_key in teacher_lookup:
-        cand_name, cand_tid = teacher_lookup[teacher_key]
-        if jsh:
-            existing_jsh = tid_to_jsh.get(str(cand_tid))
-            if existing_jsh and existing_jsh != jsh:
-                # 同名不同工号：视为另一位教师，后续分配新 tid
-                teacher_name, tid = raw_teacher_name, None
-            else:
-                teacher_name, tid = cand_name, cand_tid
-        else:
-            teacher_name, tid = cand_name, cand_tid
+    if teacher_key in teacher_lookup:
+        teacher_name, tid = teacher_lookup[teacher_key]
 
     # xnxq = item['xnxq'] # 学年学期
     # semester_offered = []
@@ -115,17 +94,6 @@ def combine_data(item: dict):
     if tid is not None:
         with open(f"./data/teachers/{tid}.json", "r", encoding="utf-8") as f:
             teacher_info = json.load(f)
-        if jsh:
-            file_jsh = str(teacher_info.get("jsh", "") or '').strip()
-            if file_jsh and file_jsh != jsh:
-                # teacher 文件已绑定其他工号，视为同名不同人，改走新建分支
-                tid = None
-                teacher_info = None
-            elif not file_jsh:
-                # 首次把教师工号绑定到该教师
-                teacher_info["jsh"] = jsh
-                teacher_jsh_map[jsh] = tid
-                tid_to_jsh[str(tid)] = jsh
 
     if tid is not None:
         # 如果教师已存在，添加新课程的信息
@@ -147,9 +115,6 @@ def combine_data(item: dict):
         teacher_lookup[teacher_key] = (teacher_name, tid)
         teacher_index[teacher_name] = tid
         tid_to_name[tid] = teacher_name
-        if jsh:
-            teacher_jsh_map[jsh] = tid
-            tid_to_jsh[str(tid)] = jsh
         print(f"New teacher found: {teacher_name}, assigned new id: {tid}")
         with open(f"./data/teachers/{tid}.json", "w", encoding="utf-8") as f:
             teacher_info = {
@@ -163,8 +128,6 @@ def combine_data(item: dict):
                     "count": 0
                 }]
             }
-            if jsh:
-                teacher_info["jsh"] = jsh
             json.dump(teacher_info, f, ensure_ascii=False, indent=4)
 
     # # 获取评分
@@ -184,7 +147,6 @@ def combine_data(item: dict):
         # "kch": [kch],
         "sqid": yourschool_id,
         "jsm": teacher_name,
-        # "jsh": jsh,
         "tid": tid,
         "kkdw": kkdw,
         # "xnxq": [xnxq],
@@ -218,10 +180,6 @@ def main():
     # 将新课程、新教师信息写入精简索引
     data["teachers"].update(teachers_new)
     data["courses"].update({name: info["sqid"] for name, info in courses_new.items()})
-    if teacher_jsh_map:
-        data["teacher_jsh"] = {
-            jsh: tid for jsh, tid in sorted(teacher_jsh_map.items(), key=lambda kv: str(kv[1]))
-        }
     with open("./data/simple_index.json", 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, indent=4)
 
