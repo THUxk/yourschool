@@ -36,6 +36,7 @@ SIMPLE_INDEX = os.path.join(ROOT, "simple_index.json")
 WITH_COMMENT = os.path.join(ROOT, "with_comment_index.json")
 S2K_PATH = os.path.join(ROOT, "sqid_to_kch.json")
 K2S_PATH = os.path.join(ROOT, "kch_to_sqid.json")
+MANIFEST_PATH = os.path.join(ROOT, "manifest.json")
 TEACHERS_DIR = os.path.join(ROOT, "teachers")
 COURSES_DIR = os.path.join(ROOT, "courses")
 
@@ -303,6 +304,13 @@ def main():
     write_json(WITH_COMMENT, {"courses": new_wci}, indent=2)
 
     write_json(FULL_INDEX, {"courses": newfi}, indent=2)
+
+    if os.path.exists(MANIFEST_PATH):
+        with open(MANIFEST_PATH, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+        if isinstance(manifest, dict) and manifest.get("total_courses") != len(newfi):
+            manifest["total_courses"] = len(newfi)
+            write_json(MANIFEST_PATH, manifest, indent=2)
     print("Applied.")
 
 

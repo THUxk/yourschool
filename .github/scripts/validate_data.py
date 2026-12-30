@@ -140,7 +140,12 @@ def main():
             if str(kch) not in s2k.get(str(sqid), []):
                 errors.append(f"kch_to_sqid {kch}->{sqid} 与 sqid_to_kch 不一致")
 
-    # 4. teacher_jsh（若存在）
+    # 4. manifest 汇总
+    manifest = load(DATA_DIR / "manifest.json", {})
+    if isinstance(manifest, dict) and manifest.get("total_courses") != len(full_courses):
+        errors.append(f"manifest.total_courses={manifest.get('total_courses')} 与 full_index 课程数 {len(full_courses)} 不一致")
+
+    # 5. teacher_jsh（若存在）
     for jsh, tid in simple.get("teacher_jsh", {}).items():
         tid = int(tid)
         if tid not in files:
