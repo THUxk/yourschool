@@ -59,19 +59,11 @@ jobs:
         run: |
           git config user.name "GitHub Actions"
           git config user.email "actions@github.com"
-          python - "$PROCESSED" <<'PY'
-          import sys
-          from pathlib import Path
-          names = [name for name in sys.argv[1].removeprefix("PROCESSED=").split(",") if name]
-          for name in names:
-              path = Path(name)
-              if path.is_file():
-                  path.unlink()
-          PY
+          python ../data-branch/.github/scripts/archive_moderation.py "$PROCESSED"
           if git diff --quiet HEAD; then
             echo "Nothing to clean up on data branch"
           else
-            git add -A -- 'moderation_*.json'
+            git add -A -- moderation_*.json
             git commit -m "chore(data): archive processed moderation [skip ci]"
             git push origin HEAD:data
           fi
