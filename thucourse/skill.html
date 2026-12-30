@@ -41,7 +41,7 @@
                 <li>按课程名或教师名搜索，查看课程点评、教师开课与评分、最新点评与多课对比；</li>
                 <li>直接调用网站 <code style="padding:1px 5px;border-radius:4px;background:#f5effc;color:var(--primary-color);font-family:Consolas,monospace;font-size:12.5px;">main.js</code>，不另写搜索算法与提交协议，随网站更新自动保持一致；</li>
                 <li>标准 SKILL.md + 零依赖 Node 脚本，跨 Agent 通用，仅需 Node.js 18+ 与联网，无需登录、Cookie 或 API Key；</li>
-                <li>只说真实点评数据；提交点评默认给出预填链接由你本人发布，只有你明确确认后才会代为提交。</li>
+                <li>只说真实点评数据；提交点评默认给出预填链接由你本人发布，只有输出预览后经你三次独立确认才会代为提交。</li>
             </ul>
         </div>
 
@@ -75,7 +75,7 @@ node scripts/site.js teacher --name "曾惠慧"
 node scripts/site.js latest -n 10
 node scripts/site.js compare --sqids 25437,16251
 node scripts/site.js stats</pre>
-            <p style="margin:0;color:var(--text-tertiary);font-size:13px;">提交点评需先由你确认最终内容：技能默认给出预填链接由你本人提交；只有你明确要求代提交时，才会调用 <code style="padding:1px 5px;border-radius:4px;background:#f5effc;color:var(--primary-color);font-family:Consolas,monospace;font-size:12.5px;">submit</code> 并要求带确认口令 <code style="padding:1px 5px;border-radius:4px;background:#f5effc;color:var(--primary-color);font-family:Consolas,monospace;font-size:12.5px;">--confirm "我已确认提交这条公开点评"</code>，不会擅自发布。</p>
+            <p style="margin:0;color:var(--text-tertiary);font-size:13px;">提交点评会先展示完整预览：技能默认给出预填链接由你本人提交；只有你明确要求代提交时，才会在预览后<b>分三次单独向你索取独立确认</b>（核对内容 → 知晓公开发布且不可自助删除 → 最终上传口令），三轮全部确认后才调用 <code style="padding:1px 5px;border-radius:4px;background:#f5effc;color:var(--primary-color);font-family:Consolas,monospace;font-size:12.5px;">submit</code> 并依次传入 <code style="padding:1px 5px;border-radius:4px;background:#f5effc;color:var(--primary-color);font-family:Consolas,monospace;font-size:12.5px;">--confirm-1 / --confirm-2 / --confirm-3</code>，绝不会擅自发布。</p>
         </div>
     </div>
 
